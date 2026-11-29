@@ -521,8 +521,153 @@ const contratBailHabitation: BlogPost = {
   },
 };
 
+/* ------------------------------------------------------------------ Article 4 : actualité, hausse des loyers à Abidjan */
+
+const hausseLoyersAbidjan: BlogPost = {
+  slug: "actu-cote-d-ivoire-hausse-permanente-des-loyers-a-abidjan-si",
+  published: "2026-11-29",
+  updated: "2026-11-29",
+  related: ["loyers-impayes-methode-relance", "rendement-locatif-brut-net-calcul"],
+  fr: {
+    metaTitle: "Côte d'Ivoire : hausse des loyers à Abidjan, que faire ?",
+    metaDescription:
+      "Hausse des loyers à Abidjan : ce que dit Siriki Sangaré (CNPC-CI), ce que cela change pour bailleurs et agences, et 3 actions à engager dès maintenant.",
+    h1: "Côte d'Ivoire : hausse permanente des loyers à Abidjan, ce que cela change pour vous",
+    category: "Actualité",
+    summary: "Siriki Sangaré (CNPC-CI) juge la hausse des loyers à Abidjan durable : les impacts pour les bailleurs et les agences, et trois actions à engager.",
+    intro:
+      "Le 12 février 2026, Koaci a rapporté une déclaration de Siriki Sangaré (CNPC-CI) sur le marché locatif d'Abidjan. Ce billet revient sur les faits, propose une lecture pour les propriétaires bailleurs, les agences immobilières, les gestionnaires de patrimoine et les syndics de Côte d'Ivoire, puis trois actions à engager. Il s'agit d'une analyse d'actualité, pas d'un avis juridique ni d'une prévision de loyers.",
+    sections: [
+      {
+        id: "faits",
+        title: "1. Ce qui vient de se passer : les faits",
+        blocks: [
+          { type: "p", text: "Selon Koaci (12 février 2026), Siriki Sangaré (CNPC-CI) est formel sur la hausse des loyers à Abidjan, qu'il présente comme permanente. Le titre de l'article rapporte cette phrase :" },
+          { type: "note", text: "« Tant que nous ne produirons pas plus de logements que la demande, les loyers ne baisseront pas »" },
+          { type: "p", text: "L'idée est simple : tant que l'offre de logements reste inférieure à la demande, la pression sur les loyers demeure. Pour le détail des propos, consultez l'[article original de Koaci](https://www.koaci.com/article/2026/02/12/cote-divoire/societe/cote-divoire-hausse-permanente-des-loyers-a-abidjan-siriki-sangare-cnpc-ci-formel-tant-que-nous-ne-produirons-pas-plus-de-logements-que-la-demande-les-loyers-ne-baisseront-pas_194304.html)." },
+        ],
+      },
+      {
+        id: "decryptage",
+        title: "2. Décryptage : les impacts concrets pour votre activité",
+        blocks: [
+          { type: "p", text: "Si cette lecture du marché se confirme, plusieurs sujets se posent aux professionnels, sans qu'on puisse en chiffrer l'ampleur ici :" },
+          {
+            type: "ul",
+            items: [
+              { title: "Pour les propriétaires bailleurs", text: "la question du loyer à la relocation ou à la révision se pose plus souvent, avec le besoin de justifier le montant retenu et de respecter le bail et la réglementation applicables." },
+              { title: "Pour les agences et gestionnaires de patrimoine", text: "le volume de baux à suivre, de révisions et de renouvellements augmente la charge de travail et le risque d'oubli d'échéance." },
+              { title: "Pour les syndics", text: "des loyers plus élevés pèsent sur les budgets des locataires et peuvent rendre le suivi des retards de paiement plus sensible." },
+              { title: "Risques à anticiper", text: "impayés, litiges sur la révision du loyer, échéances de bail manquées. Opportunité : une gestion rigoureuse et documentée rassure propriétaires et locataires." },
+            ],
+          },
+          { type: "note", text: "Les règles qui encadrent la révision d'un loyer en droit ivoirien se vérifient auprès d'un avocat, d'un notaire ou d'un professionnel du droit." },
+        ],
+      },
+      {
+        id: "conseils",
+        title: "3. Nos conseils : trois actions prioritaires",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              { title: "Faire l'inventaire de vos baux", text: "listez les loyers, les dates de fin et de révision de chaque bail, pour savoir ce qui arrive à échéance. Le [modèle de bail d'habitation](/outils/bail-habitation) d'ImmoTopia est gratuit ; faites-le valider avant usage." },
+              { title: "Suivre les loyers attendus et encaissés", text: "comparez bail par bail ce qui est dû et ce qui est payé, et relancez vite. Voir notre méthode pour les [loyers impayés](/blog/loyers-impayes-methode-relance)." },
+              { title: "Centraliser l'historique", text: "baux, avenants, quittances et paiements au même endroit, pour justifier chaque décision auprès du propriétaire ou du locataire." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "conclusion",
+        title: "4. Conclusion et accompagnement",
+        blocks: [
+          { type: "p", text: "Que les loyers montent ou non, la maîtrise de vos baux et de vos encaissements reste la base d'une gestion sereine. ImmoTopia est un logiciel de [gestion locative en Côte d'Ivoire](/gestion-locative-cote-divoire) : chaque bail génère son échéancier, et les paiements et quittances se suivent depuis l'application. Contactez l'équipe ou demandez une démonstration." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Qu'est-ce que cette actualité change concrètement ?", a: "Elle rappelle l'intérêt de suivre de près vos baux, vos échéances de révision et vos encaissements, et de vous appuyer sur des outils modernes et un cadre juridique vérifié." },
+      { q: "Comment ImmoTopia vous accompagne sur ce sujet ?", a: "ImmoTopia centralise vos baux, leur échéancier, les paiements et les quittances, et vous pouvez demander une démonstration pour voir le suivi en pratique." },
+    ],
+    productLinks: [
+      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Baux, échéancier, quittances et historique au même endroit." },
+      { label: "Modèle de bail d'habitation", href: "/outils/bail-habitation", text: "Générez un modèle de contrat, gratuitement et sans inscription." },
+    ],
+    cta: { title: "Gardez la main sur vos baux et vos loyers", text: "Une démonstration de 30 minutes, sans engagement, pour voir le suivi des loyers dans ImmoTopia." },
+  },
+  en: {
+    metaTitle: "Côte d'Ivoire: rising rents in Abidjan, what to do?",
+    metaDescription:
+      "Rising rents in Abidjan: what Siriki Sangaré (CNPC-CI) said, what it means for landlords and agencies, and 3 actions to take now with ImmoTopia.",
+    h1: "Côte d'Ivoire: permanent rent increases in Abidjan, what it means for you",
+    category: "News",
+    summary: "Siriki Sangaré (CNPC-CI) says rent rises in Abidjan will last: the impact on landlords and agencies, and three actions to take.",
+    intro:
+      "On 12 February 2026, Koaci reported a statement by Siriki Sangaré (CNPC-CI) on the Abidjan rental market. This post reviews the facts, offers a reading for landlords, estate agencies, asset managers and property managers in Côte d'Ivoire, then three actions to take. It is a news analysis, not legal advice or a rent forecast.",
+    sections: [
+      {
+        id: "facts",
+        title: "1. What just happened: the facts",
+        blocks: [
+          { type: "p", text: "According to Koaci (12 February 2026), Siriki Sangaré (CNPC-CI) is firm that rents in Abidjan keep rising, which he describes as permanent. The article's headline reports this sentence:" },
+          { type: "note", text: "“As long as we do not produce more housing than demand, rents will not fall”" },
+          { type: "p", text: "The idea is simple: as long as housing supply stays below demand, pressure on rents remains. For the full remarks, read the [original Koaci article](https://www.koaci.com/article/2026/02/12/cote-divoire/societe/cote-divoire-hausse-permanente-des-loyers-a-abidjan-siriki-sangare-cnpc-ci-formel-tant-que-nous-ne-produirons-pas-plus-de-logements-que-la-demande-les-loyers-ne-baisseront-pas_194304.html) (in French)." },
+        ],
+      },
+      {
+        id: "analysis",
+        title: "2. Analysis: the concrete impact on your business",
+        blocks: [
+          { type: "p", text: "If this reading of the market holds, several topics arise for professionals, though their scale cannot be quantified here:" },
+          {
+            type: "ul",
+            items: [
+              { title: "For landlords", text: "the question of rent at re-letting or review comes up more often, with the need to justify the amount and respect the lease and applicable regulations." },
+              { title: "For agencies and asset managers", text: "the number of leases to track, reviews and renewals increases the workload and the risk of a missed deadline." },
+              { title: "For property managers", text: "higher rents weigh on tenants' budgets and can make late-payment follow-up more sensitive." },
+              { title: "Risks to anticipate", text: "arrears, disputes over rent reviews, missed lease deadlines. Opportunity: rigorous, documented management reassures owners and tenants." },
+            ],
+          },
+          { type: "note", text: "The rules governing rent reviews under Ivorian law should be checked with a lawyer, notary or legal professional." },
+        ],
+      },
+      {
+        id: "advice",
+        title: "3. Our advice: three priority actions",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              { title: "Take stock of your leases", text: "list the rent, end date and review date of each lease to know what is coming due. ImmoTopia's [residential lease template](/outils/bail-habitation) is free; have it validated before use." },
+              { title: "Track expected and collected rent", text: "compare, lease by lease, what is due and what is paid, and follow up quickly. See our method for [late rent](/blog/loyers-impayes-methode-relance)." },
+              { title: "Centralise the history", text: "leases, amendments, receipts and payments in one place, to justify each decision to the owner or the tenant." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "conclusion",
+        title: "4. Conclusion and support",
+        blocks: [
+          { type: "p", text: "Whether rents rise or not, mastering your leases and collections remains the basis of calm management. ImmoTopia is property management software: each lease generates its schedule, and payments and receipts are tracked from the application. Contact the team or request a demo." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What does this news change in practice?", a: "It is a reminder to closely track your leases, rent review deadlines and collections, and to rely on modern tools and a verified legal framework." },
+      { q: "How does ImmoTopia support you on this topic?", a: "ImmoTopia centralises your leases, their schedule, payments and receipts, and you can request a demo to see the tracking in practice." },
+    ],
+    productLinks: [
+      { label: "Residential lease template", href: "/outils/bail-habitation", text: "Generate a lease template, free and with no sign-up." },
+      { label: "Pricing", href: "/tarifs", text: "See the ImmoTopia plans." },
+    ],
+    cta: { title: "Stay in control of your leases and rents", text: "A 30-minute demo, no commitment, to see rent tracking in ImmoTopia." },
+  },
+};
+
 /** Le plus récent en premier */
-export const posts: BlogPost[] = [contratBailHabitation, loyersImpayes, rendementLocatif];
+export const posts: BlogPost[] = [hausseLoyersAbidjan, contratBailHabitation, loyersImpayes, rendementLocatif];
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
 export const blogHref = (slug?: string) => (slug ? `/blog/${slug}` : "/blog");
