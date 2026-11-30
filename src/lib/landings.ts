@@ -174,13 +174,13 @@ export const landings: Landing[] = [
   },
   {
     slug: "logiciel-immobilier-cote-divoire",
-    metaTitle: "Logiciel de gestion immobilière en Côte d'Ivoire | ImmoTopia",
+    metaTitle: "Logiciel immobilier en Côte d'Ivoire, gestion complète | ImmoTopia",
     metaDescription:
-      "Logiciel de gestion immobilière en ligne pour les professionnels en Côte d'Ivoire : CRM, gestion locative, syndic, portails clients, maintenance, WhatsApp.",
+      "Logiciel immobilier en ligne pour les professionnels en Côte d'Ivoire : CRM, gestion locative, syndic, portails clients, maintenance, WhatsApp. Prix en FCFA.",
     eyebrow: "ERP immobilier",
-    h1: "Logiciel de gestion immobilière en Côte d'Ivoire : un ERP complet",
+    h1: "Logiciel immobilier en Côte d'Ivoire : un ERP de gestion complet",
     intro:
-      "ImmoTopia est un logiciel de gestion immobilière en ligne, conçu à Abidjan pour les agences, gestionnaires, syndics et promoteurs. Un seul fichier de clients, un seul parc de biens, et chaque métier activé selon votre activité. Découvrez les [tarifs en FCFA](/tarifs) ou [contactez l'équipe](/contact).",
+      "ImmoTopia est un logiciel immobilier en ligne (logiciel de gestion immobilière), conçu à Abidjan pour les agences, gestionnaires, syndics et promoteurs. Un seul fichier de clients, un seul parc de biens, et chaque métier activé selon votre activité. Découvrez les [tarifs en FCFA](/tarifs) ou [contactez l'équipe](/contact).",
     sections: [
       {
         title: "Logiciel de gestion immobilière : ce que couvre ImmoTopia",
