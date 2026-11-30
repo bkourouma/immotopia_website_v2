@@ -37,7 +37,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
     "lefthook": "^2.1.14",
-    "lint-staged": "^17.5.0",
+    "lint-staged": "^17.6.2",
     "repomix": "^1.14.0",
     "tailwindcss": "^4",
     "typescript": "^5"
