@@ -86,6 +86,31 @@ export default async function ContactPage() {
             />
           </div>
         </section>
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-20">
+          <h2 className="font-display text-lg font-bold tracking-tight text-ink-900 md:text-xl">
+            {t("Les autres solutions d'Alliance Consultants", "Other solutions from Alliance Consultants")}
+          </h2>
+          <p className="mt-2 max-w-2xl text-[15px] text-ink-900/65 sm:text-sm">
+            {t(
+              "ImmoTopia est édité par Alliance Consultants, à Abidjan, qui édite aussi :",
+              "ImmoTopia is published by Alliance Consultants, in Abidjan, which also publishes:",
+            )}
+          </p>
+          <ul className="mt-3 space-y-1.5 text-[15px] text-ink-900/65 sm:text-sm">
+            <li>
+              <a href="https://cliniquepro-web.allianceconsultants.net/" className="font-semibold text-ink-900 underline underline-offset-2">
+                CliniquePro
+              </a>
+              {t(", logiciel de gestion pour cliniques et cabinets médicaux", ", management software for clinics and medical practices")}
+            </li>
+            <li>
+              <a href="https://ecoledigitale.allianceconsultants.net/" className="font-semibold text-ink-900 underline underline-offset-2">
+                EcoleDigitale
+              </a>
+              {t(", logiciel de gestion scolaire", ", school management software")}
+            </li>
+          </ul>
+        </section>
       </main>
       <FinalCta />
     </>
