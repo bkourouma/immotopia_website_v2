@@ -15,6 +15,8 @@ export type RegistrationOpenness = "open" | "closed";
 export type VenueStatus = "provisional" | "confirmed";
 export type RegistrationStatus = "confirmed" | "waitlist" | "cancelled";
 export type Attendance = "unknown" | "present" | "absent";
+/** Origine d'une inscription : formulaire en ligne ou enregistrement sur place le jour J */
+export type RegistrationSource = "online" | "onsite";
 
 export type ProgramItem = { time: string; label: string };
 export type Promo = { visible: boolean; title: string; items: string[]; note: string };
@@ -53,6 +55,8 @@ export type EventRecord = {
   practicalInfo: string;
   promo: Promo;
   retentionMonths: number;
+  /** Clé secrète de la page de pointage (vide tant qu'elle n'est pas créée). Serveur uniquement : ne jamais la passer à un composant client public. */
+  checkinKey: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -73,6 +77,10 @@ export type RegistrationRecord = {
   /** Pourquoi la demande est en liste d'attente : événement complet ou plafond par entreprise */
   waitlistReason: "" | "capacity" | "company";
   attendance: Attendance;
+  /** En ligne ou sur place */
+  source: RegistrationSource;
+  /** Date ISO du pointage (chaîne vide si la personne n'a pas été pointée) */
+  checkedInAt: string;
   cancelToken: string;
   marketingConsentAt: string | null;
   processingConsentAt: string | null;
