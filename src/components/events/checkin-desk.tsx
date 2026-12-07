@@ -6,7 +6,6 @@ import {
   countPresent,
   filterGuests,
   findCheckedIn,
-  firstNameOf,
   groupByCompany,
   mergePending,
   parseGuest,
@@ -91,7 +90,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"list" | "walkin">("list");
   const [selected, setSelected] = useState<Guest | null>(null);
-  const [welcome, setWelcome] = useState<{ firstName: string; already: boolean } | null>(null);
+  const [welcome, setWelcome] = useState<{ name: string; already: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState("");
   const [conn, setConn] = useState<"ok" | "lost" | "invalid">("ok");
@@ -205,8 +204,8 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
     }
     setSelected(null);
     setView("list");
-    setWelcome({ firstName: firstNameOf(guest.fullName), already });
-    setAnnounce(`Bienvenue ${firstNameOf(guest.fullName)}. Votre présence est enregistrée.`);
+    setWelcome({ name: guest.fullName.trim(), already });
+    setAnnounce(`Bienvenue, ${guest.fullName.trim()}. Votre présence est enregistrée.`);
     void refresh();
   }
 
@@ -315,7 +314,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
                   autoCapitalize="off"
                   spellCheck={false}
                   aria-label="Rechercher votre nom ou votre entreprise"
-                  placeholder="Tapez votre nom ou votre entreprise"
+                  placeholder="Votre nom ou entreprise"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className={`block min-h-16 w-full rounded-2xl border-2 border-ink-900/30 bg-white py-3 pr-16 pl-14 text-xl text-ink-900 placeholder:text-ink-900/55 focus:border-brand-600 ${focusRing}`}
@@ -367,7 +366,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
                               <span>{g.fullName}</span>
                               <span className="flex shrink-0 items-center gap-2 text-lg font-bold text-emerald-800">
                                 <Check className="size-6" aria-hidden />
-                                <span aria-hidden>✓</span> Présent(e)
+                                Présent(e)
                               </span>
                             </div>
                           ) : (
@@ -441,7 +440,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
       {welcome && (
         <div role="status" className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-emerald-700 px-6 text-center text-white">
           <CheckCircle2 className="size-24" aria-hidden />
-          <h2 className="mt-6 font-display text-4xl font-bold text-balance sm:text-5xl">Bienvenue{welcome.firstName ? ` ${welcome.firstName}` : ""} !</h2>
+          <h2 className="mt-6 font-display text-4xl font-bold text-balance sm:text-5xl">Bienvenue{welcome.name ? `, ${welcome.name}` : ""} !</h2>
           <p className="mt-4 text-2xl text-balance">{welcome.already ? "Votre présence était déjà enregistrée." : "Votre présence est enregistrée."}</p>
           <button
             ref={doneRef}

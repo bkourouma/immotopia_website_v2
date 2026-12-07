@@ -79,16 +79,6 @@ describe("compteurs et mises à jour", () => {
   });
 });
 
-describe("firstNameOf", () => {
-  it("ignore le nom de famille en majuscules", () => {
-    assert.equal(m.firstNameOf("KOUASSI Jean"), "Jean");
-    assert.equal(m.firstNameOf("Jean KOUASSI"), "Jean");
-    assert.equal(m.firstNameOf("Aïcha Traoré"), "Aïcha");
-    assert.equal(m.firstNameOf("KOUASSI"), "KOUASSI");
-    assert.equal(m.firstNameOf("  "), "");
-  });
-});
-
 describe("validateWalkin", () => {
   const ok = { fullName: "Awa Koné", company: "Immo Plus", jobTitle: "Gérante", phone: "+225 01 02 03 04 05", email: "", consent: true };
   it("accepte un formulaire valide, e-mail facultatif", () => assert.deepEqual(m.validateWalkin(ok), {}));

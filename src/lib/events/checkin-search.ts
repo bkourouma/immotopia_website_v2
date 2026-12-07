@@ -73,17 +73,6 @@ export function upsertGuest(guests: readonly CheckinGuestView[], guest: CheckinG
   return next;
 }
 
-/**
- * Prénom pour l'accueil : le premier mot qui n'est pas tout en majuscules (« KOUASSI Jean » → « Jean »),
- * sinon le premier mot. Chaîne vide si le nom est vide.
- */
-export function firstNameOf(fullName: string): string {
-  const words = fullName.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "";
-  const isUpper = (w: string) => /\p{L}/u.test(w) && w === w.toLocaleUpperCase("fr");
-  return words.find((w) => !isUpper(w)) ?? words[0];
-}
-
 // --- Inscription sur place : validation d'aide côté client ---
 
 export type WalkinValues = { fullName: string; company: string; jobTitle: string; phone: string; email: string; consent: boolean };
