@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import type { Locale } from "@/lib/i18n";
 import { DemoModal } from "./demo-modal";
 import { ChatWidget } from "./chat/chat-widget";
+import { TrackingGuard } from "./tracking-guard";
 import { LocaleProvider } from "./locale-provider";
 import { WhatsAppButton } from "./whatsapp-button";
 
@@ -30,7 +31,9 @@ export function Providers({ locale, children }: { locale: Locale; children: Reac
         {children}
         <DemoModal open={isOpen} onClose={close} />
         <WhatsAppButton />
-        <ChatWidget />
+        <TrackingGuard>
+          <ChatWidget />
+        </TrackingGuard>
       </DemoContext.Provider>
     </MotionConfig>
     </LocaleProvider>

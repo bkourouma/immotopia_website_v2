@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/consent/cookie-consent";
 import { GoogleAnalytics } from "@/components/consent/google-analytics";
 import { OrganizationJsonLd } from "@/components/json-ld";
 import { Providers } from "@/components/providers";
+import { TrackingGuard } from "@/components/tracking-guard";
 import { alternates, hasLocale, htmlLang, locales, ogLocale, translator } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -72,11 +73,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <OrganizationJsonLd />
         <Providers locale={lang}>
           {children}
-          <CookieConsent />
+          <TrackingGuard>
+            <CookieConsent />
+          </TrackingGuard>
         </Providers>
-        <Analytics />
+        <TrackingGuard>
+          <Analytics />
+        </TrackingGuard>
         {/* Google Analytics 4 : seulement en production, sur le vrai site et après « Accepter » (Umami reste ci-dessus, sans cookie) */}
-        <GoogleAnalytics />
+        <TrackingGuard>
+          <GoogleAnalytics />
+        </TrackingGuard>
       </body>
     </html>
   );
