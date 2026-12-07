@@ -2,7 +2,7 @@
 // Fichier serveur uniquement. Toutes les écritures sensibles passent par `transaction()` (verrou d'écriture SQLite) :
 // deux inscriptions simultanées sur la dernière place sont sérialisées, la seconde part en liste d'attente.
 
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { getDb, transaction } from "./db.ts";
 import type {
@@ -13,9 +13,10 @@ import type {
   Promo,
   ProgramItem,
   RegistrationRecord,
+  RegistrationSource,
   RegistrationStatus,
 } from "./types.ts";
-import { companyKey, type RegistrationInput } from "./validation.ts";
+import { companyKey, validateWalkIn, type RegistrationInput } from "./validation.ts";
 
 export const POLICY_VERSION = "2026-11";
 const REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sans 0/O/1/I
@@ -63,6 +64,7 @@ function toEvent(r: Row): EventRecord {
     practicalInfo: String(r.practical_info),
     promo: json<Promo>(r.promo, { visible: false, title: "", items: [], note: "" }),
     retentionMonths: Number(r.retention_months),
+    checkinKey: String(r.checkin_key ?? ""),
     createdAt: String(r.created_at),
     updatedAt: String(r.updated_at),
   };
@@ -84,6 +86,8 @@ function toRegistration(r: Row): RegistrationRecord {
     status: r.status as RegistrationStatus,
     waitlistReason: (r.waitlist_reason as "" | "capacity" | "company") ?? "",
     attendance: r.attendance as Attendance,
+    source: (r.source === "onsite" ? "onsite" : "online") as RegistrationSource,
+    checkedInAt: String(r.checked_in_at ?? ""),
     cancelToken: String(r.cancel_token),
     marketingConsentAt: (r.marketing_at as string | null) ?? null,
     processingConsentAt: (r.processing_at as string | null) ?? null,
@@ -287,7 +291,7 @@ export function confirmRegistration(id: string, force = false): ConfirmResult {
     if (r.status === "confirmed") return { ok: true, registration: toRegistration(db.prepare(`${REG_SELECT} WHERE r.id = ?`).get(id)!) } as const;
     const ev = db.prepare("SELECT capacity, direct_seats FROM events WHERE id = ?").get(r.event_id) as { capacity: number; direct_seats: number };
     if (!force && seatSum(db, String(r.event_id), "confirmed") + Number(ev.direct_seats) + Number(r.seats) > ev.capacity) return { ok: false, code: "no_capacity" } as const;
-    if (r.status === "cancelled") {
+    if (r.status === "cancelled" && String(r.email) !== "") {
       const dup = db.prepare("SELECT 1 FROM event_registrations WHERE event_id = ? AND email = ? AND status <> 'cancelled' AND id <> ?").get(r.event_id, r.email, id);
       if (dup) return { ok: false, code: "duplicate" } as const;
     }
@@ -308,9 +312,11 @@ export function deleteRegistration(id: string): boolean {
 
 /** Export des données d'une personne (droit d'accès) : toutes ses inscriptions, tous événements confondus. */
 export function exportPersonalData(email: string): unknown[] {
+  const normalized = email.trim().toLowerCase();
+  if (normalized === "") return []; // les inscrits sur place sans e-mail ont un e-mail vide : ne jamais les renvoyer en bloc
   return getDb()
     .prepare(`${REG_SELECT} WHERE r.email = ? ORDER BY r.created_at`)
-    .all(email.trim().toLowerCase())
+    .all(normalized)
     .map((r) => {
       const { cancelToken: _omit, ...rest } = toRegistration(r);
       void _omit;
@@ -318,9 +324,132 @@ export function exportPersonalData(email: string): unknown[] {
     });
 }
 
+// ---------- Pointage de présence (jour J) ----------
+
+function generateCheckinKey(): string {
+  return randomBytes(24).toString("base64url");
+}
+
+/** Clé d'accès de la page de pointage : créée à la première demande, puis stable jusqu'à rotation. */
+export function ensureCheckinKey(eventId: string): string {
+  return transaction((db) => {
+    const row = db.prepare("SELECT checkin_key FROM events WHERE id = ?").get(eventId) as { checkin_key: string } | undefined;
+    if (!row) throw new Error("Événement introuvable");
+    if (row.checkin_key !== "") return row.checkin_key;
+    const key = generateCheckinKey();
+    db.prepare("UPDATE events SET checkin_key = ? WHERE id = ?").run(key, eventId);
+    return key;
+  });
+}
+
+/** Remplace la clé : l'ancienne cesse immédiatement de valoir. */
+export function rotateCheckinKey(eventId: string): string {
+  return transaction((db) => {
+    const key = generateCheckinKey();
+    const res = db.prepare("UPDATE events SET checkin_key = ? WHERE id = ?").run(key, eventId);
+    if (Number(res.changes) === 0) throw new Error("Événement introuvable");
+    db.prepare("INSERT INTO event_audit_log (at, actor, action, target, detail) VALUES (?,?,?,?,?)").run(new Date().toISOString(), "admin", "checkin_key_rotate", eventId, "");
+    return key;
+  });
+}
+
+/** Renvoie l'événement si la clé correspond (comparaison à temps constant) ; jamais valide si la clé de l'événement est vide. */
+export function checkinKeyValid(slug: string, key: string): EventRecord | null {
+  if (typeof slug !== "string" || typeof key !== "string") return null;
+  const event = getEventBySlug(slug);
+  if (!event || event.checkinKey === "") return null;
+  // Condensats de même longueur : la comparaison ne dépend ni du contenu ni de la longueur de la clé fournie.
+  const a = createHash("sha256").update(event.checkinKey).digest();
+  const b = createHash("sha256").update(key).digest();
+  return timingSafeEqual(a, b) ? event : null;
+}
+
+export type CheckinGuest = { id: string; fullName: string; company: string; checkedIn: boolean };
+
+const sortKey = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** Liste publique de pointage : confirmés et liste d'attente, sans e-mail, téléphone ni autre donnée personnelle. */
+export function listCheckinGuests(eventId: string): CheckinGuest[] {
+  const rows = getDb()
+    .prepare("SELECT id, full_name, company, attendance FROM event_registrations WHERE event_id = ? AND status IN ('confirmed','waitlist')")
+    .all(eventId);
+  return rows
+    .map((r) => ({ id: String(r.id), fullName: String(r.full_name), company: String(r.company), checkedIn: r.attendance === "present" }))
+    .sort((x, y) => sortKey(x.company).localeCompare(sortKey(y.company), "fr") || sortKey(x.fullName).localeCompare(sortKey(y.fullName), "fr"));
+}
+
+/** Vue minimale renvoyée après un pointage : ni e-mail, ni téléphone, ni référence, ni jeton. */
+export type CheckedInGuest = { id: string; fullName: string; company: string; checkedIn: true };
+
+export type CheckInResult =
+  | { ok: true; alreadyCheckedIn: boolean; guest: CheckedInGuest }
+  | { ok: false; code: "not_found" | "cancelled" };
+
+/** Pointe une inscription de l'événement donné (à utiliser dans une transaction). Idempotent ; confirme une inscription en liste d'attente, hors capacité. */
+function checkInTx(db: DatabaseSync, eventId: string, id: string, now: Date): CheckInResult {
+  const r = db.prepare("SELECT status, attendance, checked_in_at, reference, full_name, company FROM event_registrations WHERE id = ? AND event_id = ?").get(id, eventId) as
+    | { status: string; attendance: string; checked_in_at: string; reference: string; full_name: string; company: string }
+    | undefined;
+  if (!r) return { ok: false, code: "not_found" };
+  if (r.status === "cancelled") return { ok: false, code: "cancelled" };
+  const ts = now.toISOString();
+  const alreadyCheckedIn = r.attendance === "present";
+  const wasWaitlist = r.status === "waitlist";
+  if (!alreadyCheckedIn || r.checked_in_at === "") {
+    // Présence déjà marquée par l'administration : on complète seulement l'horodatage manquant.
+    db.prepare("UPDATE event_registrations SET attendance = 'present', checked_in_at = ?, updated_at = ? WHERE id = ?").run(ts, ts, id);
+  }
+  if (wasWaitlist) db.prepare("UPDATE event_registrations SET status = 'confirmed', waitlist_reason = '', updated_at = ? WHERE id = ?").run(ts, id);
+  if (!alreadyCheckedIn || wasWaitlist) {
+    const detail = wasWaitlist ? "liste d'attente confirmée au pointage" : "";
+    db.prepare("INSERT INTO event_audit_log (at, actor, action, target, detail) VALUES (?,?,?,?,?)").run(ts, "checkin", "checkin", r.reference, detail);
+  }
+  return { ok: true, alreadyCheckedIn, guest: { id, fullName: r.full_name, company: r.company, checkedIn: true } };
+}
+
+export function checkIn(eventId: string, registrationId: string, now = new Date()): CheckInResult {
+  return transaction((db) => checkInTx(db, eventId, registrationId, now));
+}
+
+export type WalkInInput = { fullName: string; company: string; jobTitle: string; phone: string; email?: string };
+export type WalkInResult =
+  | { ok: true; matched: boolean; guest: CheckedInGuest }
+  | { ok: false; code: "not_found" | "invalid"; errors?: Record<string, string> };
+
+/**
+ * Inscription sur place : la personne est confirmée et pointée d'un coup, même si la capacité est atteinte et quel que soit le plafond par entreprise.
+ * Si une inscription active porte déjà le même e-mail, elle est pointée au lieu de créer un doublon.
+ */
+export function walkInCheckin(eventId: string, input: WalkInInput, now = new Date()): WalkInResult {
+  const v = validateWalkIn(input);
+  if (!v.ok) return { ok: false, code: "invalid", errors: v.errors as Record<string, string> };
+  const d = v.data;
+  return transaction((db): WalkInResult => {
+    if (!db.prepare("SELECT 1 FROM events WHERE id = ?").get(eventId)) return { ok: false, code: "not_found" };
+    if (d.email !== "") {
+      const dup = db.prepare("SELECT id FROM event_registrations WHERE event_id = ? AND email = ? AND status <> 'cancelled'").get(eventId, d.email) as { id: string } | undefined;
+      if (dup) {
+        const res = checkInTx(db, eventId, dup.id, now);
+        return res.ok ? { ok: true, matched: true, guest: res.guest } : { ok: false, code: "not_found" };
+      }
+    }
+    const id = randomUUID();
+    const ts = now.toISOString();
+    const reference = newReference(db);
+    db.prepare(
+      `INSERT INTO event_registrations (id, reference, event_id, full_name, company, job_title, email, phone, activity, seats, comment, status, attendance, source, checked_in_at, waitlist_reason, company_key, cancel_token, created_at, updated_at)
+       VALUES (?,?,?,?,?,?,?,?,?,1,'','confirmed','present','onsite',?,'',?,?,?,?)`,
+    ).run(id, reference, eventId, d.fullName, d.company, d.jobTitle, d.email, d.phone, "Autre", ts, companyKey(d.company), randomBytes(18).toString("base64url"), ts, ts);
+    // La personne coche la case de consentement sur la page de pointage : preuve enregistrée comme pour une inscription en ligne.
+    db.prepare("INSERT INTO event_consents (registration_id, kind, granted_at, policy_version) VALUES (?,?,?,?)").run(id, "processing", ts, POLICY_VERSION);
+    db.prepare("INSERT INTO event_audit_log (at, actor, action, target, detail) VALUES (?,?,?,?,?)").run(ts, "checkin", "checkin", reference, "inscription sur place");
+    return { ok: true, matched: false, guest: { id, fullName: d.fullName, company: d.company, checkedIn: true } };
+  });
+}
+
 // ---------- Administration des événements ----------
 
-export type EventInput = Omit<EventRecord, "id" | "createdAt" | "updatedAt" | "directSeats"> & { directSeats?: number };
+export type EventInput = Omit<EventRecord, "id" | "createdAt" | "updatedAt" | "directSeats" | "checkinKey"> & { directSeats?: number };
 
 const COLS = [
   "slug", "title", "theme", "tagline", "description", "organizer", "solution", "starts_at", "ends_at", "timezone",

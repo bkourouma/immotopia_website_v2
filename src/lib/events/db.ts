@@ -98,6 +98,15 @@ const MIGRATIONS: string[] = [
   ALTER TABLE events ADD COLUMN direct_seats INTEGER NOT NULL DEFAULT 0 CHECK (direct_seats >= 0);
   UPDATE events SET direct_seats = 10 WHERE slug = 'matinales-immobilier-digital-2026';
   `,
+  // 4 : pointage de présence le jour J : clé d'accès secrète par événement, origine de l'inscription (en ligne / sur place),
+  // horodatage du pointage. L'e-mail est facultatif sur place : l'unicité (événement, e-mail) ignore les e-mails vides.
+  `
+  ALTER TABLE events ADD COLUMN checkin_key TEXT NOT NULL DEFAULT '';
+  ALTER TABLE event_registrations ADD COLUMN source TEXT NOT NULL DEFAULT 'online' CHECK (source IN ('online','onsite'));
+  ALTER TABLE event_registrations ADD COLUMN checked_in_at TEXT NOT NULL DEFAULT '';
+  DROP INDEX registrations_unique_active_idx;
+  CREATE UNIQUE INDEX registrations_unique_active_idx ON event_registrations (event_id, email) WHERE status <> 'cancelled' AND email <> '';
+  `,
 ];
 
 let instance: DatabaseSync | null = null;
