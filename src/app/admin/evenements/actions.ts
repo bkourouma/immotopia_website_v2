@@ -19,6 +19,8 @@ import {
   deleteRegistration,
   getEventById,
   getRegistration,
+  ensureCheckinKey,
+  rotateCheckinKey,
   setAttendance,
   setEventFlag,
   slugTaken,
@@ -130,7 +132,11 @@ export async function registrationAction(formData: FormData) {
   const reg = getRegistration(id);
   if (!reg) back(safeReturn, "Inscription introuvable.", "err");
   const event = getEventById(reg!.eventId)!;
-  const mail = (kind: "confirmation" | "cancellation", r: NonNullable<typeof reg>) => void sendEmail(renderEmail(kind, event, r, SITE_URL));
+  const mail = (kind: "confirmation" | "cancellation", r: NonNullable<typeof reg>) => {
+    // Inscrits sur place sans e-mail : rien à envoyer.
+    if (!r.email) return;
+    void sendEmail(renderEmail(kind, event, r, SITE_URL));
+  };
 
   switch (op) {
     case "confirm": {
@@ -155,6 +161,28 @@ export async function registrationAction(formData: FormData) {
   }
   audit(`registration_${op}`, reg!.reference, event.slug);
   back(safeReturn, "Inscription mise à jour.");
+}
+
+/** Crée la clé du lien de pointage si absente. La clé est un secret : jamais dans l'audit ni dans l'URL de retour. */
+export async function ensureCheckinKeyAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const event = getEventById(id);
+  if (!event) back(BASE, "Événement introuvable.", "err");
+  ensureCheckinKey(id);
+  audit("checkin_key_create", event!.slug);
+  back(`${BASE}/${id}`, "Lien de pointage prêt.");
+}
+
+/** Remplace la clé de pointage (l'ancien lien cesse de fonctionner). Le service journalise déjà l'opération. */
+export async function rotateCheckinKeyAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const path = `${BASE}/${id}`;
+  if (!getEventById(id)) back(BASE, "Événement introuvable.", "err");
+  if (formData.get("confirmRotate") !== "on") back(path, "Cochez la case pour confirmer : l'ancien lien cessera de fonctionner.", "err");
+  rotateCheckinKey(id);
+  back(path, "Nouvelle clé générée : l'ancien lien ne fonctionne plus.");
 }
 
 /** Suppression définitive de plusieurs inscriptions cochées (effacement des données, sans e-mail). */

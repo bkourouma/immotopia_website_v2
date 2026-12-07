@@ -1,12 +1,14 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
+import QRCode from "qrcode";
 import { notFound, redirect } from "next/navigation";
 import { AdminBar, Badge, btnDanger, btnGhost, btnOnDark, btnPrimary, card, EventForm, fieldInput, Flash, Gauge, Hero } from "@/components/events/admin-ui";
 import { ACTIVITIES } from "@/lib/events/types";
 import { ADMIN_COOKIE, verifySessionToken } from "@/lib/events/auth";
 import { getEventById, getStats, listRegistrations } from "@/lib/events/service";
 import { formatDateFr } from "@/lib/events/time";
-import { bulkDeleteRegistrations, quickEvent, registrationAction } from "../actions";
+import { SITE_URL } from "@/lib/site";
+import { bulkDeleteRegistrations, ensureCheckinKeyAction, quickEvent, registrationAction, rotateCheckinKeyAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +39,12 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
   const exportQuery = new URLSearchParams({ ...(sp.q ? { q: sp.q } : {}), ...(sp.activity ? { activity: sp.activity } : {}), ...(sp.status ? { status: sp.status } : {}) }).toString();
   const filtered = Boolean(sp.q || sp.activity || sp.status);
 
+  // Lien de pointage : la clé est un secret, elle ne sert qu'à construire ce lien côté serveur (jamais passée à un composant client).
+  const checkinUrl = event.checkinKey === "" ? "" : `${SITE_URL}/evenements/${event.slug}/presence?k=${encodeURIComponent(event.checkinKey)}`;
+  const qrDataUri = checkinUrl
+    ? `data:image/svg+xml;base64,${Buffer.from(await QRCode.toString(checkinUrl, { type: "svg", margin: 1, errorCorrectionLevel: "M" })).toString("base64")}`
+    : "";
+
   const tile = (label: string, value: string | number) => (
     <div className={`${card} border-t-4 border-brand-500/70`}>
       <p className="text-xs font-medium uppercase tracking-wide text-ink-900/55">{label}</p>
@@ -65,6 +73,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
       <nav aria-label="Sections" className="sticky top-[53px] z-20 border-b border-ink-900/10 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl gap-6 px-4 text-sm font-medium">
           <a href="#tableau" className={navLink}>Tableau de bord</a>
+          <a href="#pointage" className={navLink}>Pointage</a>
           <a href="#inscriptions" className={navLink}>Inscriptions</a>
           <a href="#modifier" className={navLink}>Modifier</a>
         </div>
@@ -84,6 +93,10 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
         <div className={`${card} mt-3`}>
           <p className="text-xs font-medium uppercase tracking-wide text-ink-900/55">Remplissage</p>
           <div className="mt-1"><Gauge value={stats.confirmedSeats + stats.directSeats} max={event.capacity} /></div>
+        </div>
+        <div className={`${card} mt-3 flex items-baseline gap-3`}>
+          <p className="text-xs font-medium uppercase tracking-wide text-ink-900/55">Présents</p>
+          <p className="font-display text-2xl font-bold tabular-nums">{stats.present} / {stats.confirmedSeats}</p>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
           {tile("Inscrits site (actifs)", stats.registrations)}
@@ -111,6 +124,43 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
           <p className="text-sm text-ink-900/70">
             Par activité : {stats.byActivity.length === 0 ? "—" : stats.byActivity.map((a) => `${a.activity} (${a.count})`).join(", ")}
           </p>
+        </div>
+
+        <h2 id="pointage" className={`${h2} mt-10`}>Pointage le jour J</h2>
+        <div className={`${card} mt-3 space-y-4`}>
+          {event.checkinKey === "" ? (
+            <>
+              <p className="text-sm text-ink-900/70">Générez un lien (et son QR code) à ouvrir sur un téléphone à l&apos;accueil pour pointer les invités à leur arrivée. Aucun lien n&apos;existe encore pour cet événement.</p>
+              <form action={ensureCheckinKeyAction}>
+                <input type="hidden" name="id" value={id} />
+                <button className={btnPrimary}>Générer le lien de pointage</button>
+              </form>
+            </>
+          ) : (
+            <>
+              <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+                Quiconque a ce lien voit la liste des invités (nom et entreprise) : ne le publiez pas.
+              </p>
+              <div className="flex flex-wrap items-start gap-6">
+                <div className="min-w-0 flex-1 space-y-3">
+                  <label className="block text-sm font-medium">Lien de pointage
+                    <input readOnly value={checkinUrl} className={`${fieldInput} mt-1 w-full font-mono text-xs`} />
+                  </label>
+                  <a href={checkinUrl} target="_blank" rel="noopener noreferrer" className={btnGhost}>Ouvrir la page de pointage</a>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- data URI SVG générée côté serveur, aucune optimisation possible ni utile */}
+                  <img src={qrDataUri} alt="QR code du lien de pointage" width={200} height={200} />
+                  <a href={qrDataUri} download={`qr-pointage-${event.slug}.svg`} className="text-sm text-brand-600 hover:underline">Télécharger le QR</a>
+                </div>
+              </div>
+              <form action={rotateCheckinKeyAction} className="space-y-2 border-t border-ink-900/10 pt-4 text-sm">
+                <input type="hidden" name="id" value={id} />
+                <label className="flex items-center gap-2"><input type="checkbox" name="confirmRotate" /> Je confirme : l&apos;ancien lien et l&apos;ancien QR code cesseront de fonctionner</label>
+                <button className={btnDanger}>Régénérer la clé (invalide l&apos;ancien lien)</button>
+              </form>
+            </>
+          )}
         </div>
 
         <h2 id="inscriptions" className={`${h2} mt-10`}>Inscriptions <span className="text-base font-normal text-ink-900/55">({regs.length})</span></h2>
@@ -147,8 +197,8 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
               {regs.map((r) => (
                 <tr key={r.id} className="border-b border-ink-900/5 align-top last:border-0 hover:bg-brand-500/[0.03]">
                   <td className="p-3"><input type="checkbox" name="ids" value={r.id} form="bulk-delete" aria-label={`Sélectionner ${r.fullName}`} className="size-4" /></td>
-                  <td className="p-3"><p className="font-semibold">{r.fullName}{r.seats > 1 ? ` (+${r.seats - 1})` : ""}</p><p className="text-ink-900/60">{r.company} · {r.jobTitle}</p><p className="font-mono text-xs text-ink-900/50">{r.reference}</p></td>
-                  <td className="p-3"><p>{r.email}</p><p>{r.phone}</p>{r.comment && <p className="mt-1 text-ink-900/60">« {r.comment} »</p>}</td>
+                  <td className="p-3"><p className="font-semibold">{r.fullName}{r.seats > 1 ? ` (+${r.seats - 1})` : ""}</p><p className="text-ink-900/60">{r.company} · {r.jobTitle}</p><p className="font-mono text-xs text-ink-900/50">{r.reference} {r.source === "onsite" && <Badge tone="blue">Sur place</Badge>}</p></td>
+                  <td className="p-3">{r.email ? <p>{r.email}</p> : <p className="text-ink-900/45">(pas d&apos;e-mail)</p>}<p>{r.phone}</p>{r.comment && <p className="mt-1 text-ink-900/60">« {r.comment} »</p>}</td>
                   <td className="p-3">{r.activity}{r.marketingConsentAt ? <p className="text-xs text-emerald-700">Accepte les communications</p> : null}</td>
                   <td className="p-3"><div className="flex flex-col items-start gap-1">{statusBadge(r.status)}{r.status === "confirmed" && attBadge(r.attendance)}</div></td>
                   <td className="p-3">
