@@ -38,7 +38,10 @@ describe("bandeau de consentement", () => {
     const layout = read("src/app/[lang]/layout.tsx");
     assert.match(layout, /<Analytics \/>/);
     assert.match(layout, /<GoogleAnalytics \/>/);
-    assert.match(layout, /<CookieConsent \/>\s*<\/Providers>/);
+    // Le bandeau, Umami et GA4 sont retirés de la page de pointage (clé secrète dans l'URL) par TrackingGuard.
+    assert.match(layout, /<TrackingGuard>\s*<CookieConsent \/>\s*<\/TrackingGuard>\s*<\/Providers>/);
+    assert.match(layout, /<TrackingGuard>\s*<Analytics \/>\s*<\/TrackingGuard>/);
+    assert.match(layout, /<TrackingGuard>\s*<GoogleAnalytics \/>\s*<\/TrackingGuard>/);
   });
   it("laisse Umami inchangé, sans cookie ni consentement", () => {
     const umami = read("src/components/analytics.tsx");
