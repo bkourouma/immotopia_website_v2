@@ -4,6 +4,7 @@
 
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
+import { filterGuests, queryLongEnough } from "./checkin-search.ts";
 import { getDb, transaction } from "./db.ts";
 import type {
   Attendance,
@@ -376,6 +377,27 @@ export function listCheckinGuests(eventId: string): CheckinGuest[] {
   return rows
     .map((r) => ({ id: String(r.id), fullName: String(r.full_name), company: String(r.company), checkedIn: r.attendance === "present" }))
     .sort((x, y) => sortKey(x.company).localeCompare(sortKey(y.company), "fr") || sortKey(x.fullName).localeCompare(sortKey(y.fullName), "fr"));
+}
+
+/** Compteurs du pointage (confirmés et liste d'attente ; annulés exclus). */
+export function countCheckinGuests(eventId: string): { present: number; total: number } {
+  const r = getDb()
+    .prepare("SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN attendance = 'present' THEN 1 ELSE 0 END), 0) AS present FROM event_registrations WHERE event_id = ? AND status IN ('confirmed','waitlist')")
+    .get(eventId) as { total: number; present: number };
+  return { present: Number(r.present), total: Number(r.total) };
+}
+
+/**
+ * Recherche d'un invité par saisie (nom ou entreprise, accents/casse/ordre indifférents), côté serveur :
+ * moins de 3 caractères → rien ; au plus `limit` résultats triés par nom ; `more` si d'autres correspondent.
+ * Aucune coordonnée (e-mail, téléphone) n'est lue ni renvoyée.
+ */
+export function searchCheckinGuests(eventId: string, query: string, limit = 6): { guests: CheckinGuest[]; more: boolean } {
+  if (!queryLongEnough(query)) return { guests: [], more: false };
+  const all = filterGuests(listCheckinGuests(eventId), query).sort(
+    (x, y) => sortKey(x.fullName).localeCompare(sortKey(y.fullName), "fr") || x.id.localeCompare(y.id),
+  );
+  return { guests: all.slice(0, limit), more: all.length > limit };
 }
 
 /** Vue minimale renvoyée après un pointage : ni e-mail, ni téléphone, ni référence, ni jeton. */

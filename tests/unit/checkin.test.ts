@@ -178,6 +178,74 @@ describe("liste de pointage", () => {
   });
 });
 
+describe("recherche de pointage côté serveur", () => {
+  const reg = (ev: { id: string }, fullName: string, company: string, extra: Record<string, unknown> = {}) =>
+    svc.registerForEvent(SLUG, online(Math.floor(Math.random() * 1e6), { fullName, company, ...extra })).registration;
+
+  it("exige 3 caractères et renvoie une liste vide en dessous", () => {
+    const ev = seed();
+    reg(ev, "Aïcha Traoré", "Alliance Consultants");
+    for (const q of ["", "  ", "ai", "a b", "é!"]) assert.deepEqual(svc.searchCheckinGuests(ev.id, q), { guests: [], more: false }, q);
+    assert.equal(svc.searchCheckinGuests(ev.id, "aic").guests.length, 1);
+  });
+
+  it("insensible aux accents, à la casse et à l'ordre des mots, sur le nom ET l'entreprise", () => {
+    const ev = seed();
+    const a = reg(ev, "Aïcha Traoré", "Alliance Consultants");
+    reg(ev, "Jean Kouassi", "Société Générale");
+    const ids = (q: string) => svc.searchCheckinGuests(ev.id, q).guests.map((g: { id: string }) => g.id);
+    assert.deepEqual(ids("AICHA"), [a.id]);
+    assert.deepEqual(ids("traore aicha"), [a.id]);
+    assert.deepEqual(ids("alliance"), [a.id]);
+    assert.deepEqual(ids("consultants aïcha"), [a.id]);
+    assert.deepEqual(ids("zzzz"), []);
+  });
+
+  it("limite les résultats, trie par nom et signale more", () => {
+    const ev = seed({ directSeats: 0 });
+    for (const n of ["Gamma", "Alpha", "Epsilon", "Beta", "Delta", "Zeta", "Eta", "Theta"]) reg(ev, `${n} Test`, "Groupe");
+    const r = svc.searchCheckinGuests(ev.id, "test");
+    assert.equal(r.guests.length, 6);
+    assert.equal(r.more, true);
+    assert.deepEqual(r.guests.map((g: { fullName: string }) => g.fullName.split(" ")[0]), ["Alpha", "Beta", "Delta", "Epsilon", "Eta", "Gamma"]);
+    const all = svc.searchCheckinGuests(ev.id, "test", 8);
+    assert.deepEqual([all.guests.length, all.more], [8, false]);
+  });
+
+  it("exclut les annulés, inclut la liste d'attente, ne renvoie aucune coordonnée", () => {
+    const ev = seed();
+    const a = reg(ev, "Awa Cancelled", "Zed");
+    const b = reg(ev, "Awa Waitlisted", "Zed");
+    reg(ev, "Awa Normal", "Zed");
+    dbm.getDb().prepare("UPDATE event_registrations SET status = 'cancelled' WHERE id = ?").run(a.id);
+    dbm.getDb().prepare("UPDATE event_registrations SET status = 'waitlist' WHERE id = ?").run(b.id);
+    const r = svc.searchCheckinGuests(ev.id, "awa");
+    assert.deepEqual(r.guests.map((g: { fullName: string }) => g.fullName), ["Awa Normal", "Awa Waitlisted"]);
+    for (const g of r.guests) assert.deepEqual(Object.keys(g).sort(), ["checkedIn", "company", "fullName", "id"]);
+    assert.ok(!JSON.stringify(r).includes("@example.ci"));
+    assert.ok(!JSON.stringify(r).includes("+225"));
+  });
+
+  it("n'expose pas les invités d'un autre événement", () => {
+    const ev = seed();
+    reg(ev, "Awa Normal", "Zed");
+    const other = seed({ slug: "autre-evenement", title: "Autre" });
+    assert.deepEqual(svc.searchCheckinGuests(other.id, "awa").guests, []);
+  });
+
+  it("countCheckinGuests : présents et total, annulés exclus, liste d'attente comprise", () => {
+    const ev = seed();
+    assert.deepEqual(svc.countCheckinGuests(ev.id), { present: 0, total: 0 });
+    const a = reg(ev, "Awa Un", "X");
+    const b = reg(ev, "Awa Deux", "X");
+    const c = reg(ev, "Awa Trois", "X");
+    svc.checkIn(ev.id, a.id);
+    dbm.getDb().prepare("UPDATE event_registrations SET status = 'waitlist' WHERE id = ?").run(b.id);
+    dbm.getDb().prepare("UPDATE event_registrations SET status = 'cancelled' WHERE id = ?").run(c.id);
+    assert.deepEqual(svc.countCheckinGuests(ev.id), { present: 1, total: 2 });
+  });
+});
+
 describe("pointage", () => {
   it("marque présent avec l'horodatage, une seule fois (idempotent)", () => {
     const ev = seed();

@@ -48,34 +48,10 @@ describe("recherche", () => {
   });
 });
 
-describe("regroupement", () => {
-  const groups = m.groupByCompany(guests);
-  it("une entreprise écrite de plusieurs façons forme un seul groupe", () => {
-    const alliance = groups.find((x: { key: string }) => x.key === "alliance consultants");
-    assert.equal(alliance.guests.length, 3);
-    assert.equal(alliance.company, "Alliance Consultants");
-  });
-  it("entreprises triées sans tenir compte des accents, sans-entreprise en dernier", () => {
-    assert.deepEqual(
-      groups.map((x: { company: string }) => x.company),
-      ["Alliance Consultants", "ÉCOBANK", "Société Générale CI", m.NO_COMPANY_LABEL],
-    );
-  });
-  it("personnes triées par nom dans un groupe", () => {
-    const alliance = groups[0];
-    assert.deepEqual(alliance.guests.map((x: { id: string }) => x.id), ["6", "2", "3"]);
-  });
-  it("liste vide", () => assert.deepEqual(m.groupByCompany([]), []));
-});
-
-describe("compteurs et mises à jour", () => {
-  it("compte les présents", () => assert.equal(m.countPresent(guests), 1));
-  it("upsertGuest remplace sans muter, ou ajoute", () => {
-    const updated = m.upsertGuest(guests, g("1", "Jean KOUASSI", "Société Générale CI", true));
-    assert.equal(updated.length, guests.length);
-    assert.equal(m.countPresent(updated), 2);
-    assert.equal(guests[0].checkedIn, false);
-    assert.equal(m.upsertGuest(guests, g("9", "Nouveau Venu", "X")).length, guests.length + 1);
+describe("queryLongEnough", () => {
+  it("exige 3 lettres ou chiffres, espaces et ponctuation non comptés", () => {
+    for (const q of ["", "  ", "ab", "a b", " é-", "!!!"]) assert.equal(m.queryLongEnough(q), false, q);
+    for (const q of ["abc", " Aïc ", "a bc", "123"]) assert.equal(m.queryLongEnough(q), true, q);
   });
 });
 
@@ -119,30 +95,23 @@ describe("parseGuest / parseGuestList", () => {
   });
 });
 
-describe("mergePending / findCheckedIn", () => {
+describe("parseSearch / parseCounts", () => {
+  it("search : guests tableau exigé, more booléen strict", () => {
+    assert.deepEqual(m.parseSearch({ guests: [{ id: "a", fullName: "A B" }], more: true }), { guests: [g("a", "A B", "")], more: true });
+    assert.deepEqual(m.parseSearch({ guests: [], more: "oui" }), { guests: [], more: false });
+    assert.equal(m.parseSearch({ more: false }), null);
+  });
+  it("list : compteurs numériques positifs exigés", () => {
+    assert.deepEqual(m.parseCounts({ present: 2, total: 5 }), { present: 2, total: 5 });
+    assert.equal(m.parseCounts({ present: "2", total: 5 }), null);
+    assert.equal(m.parseCounts({ present: -1, total: 5 }), null);
+    assert.equal(m.parseCounts({}), null);
+  });
+});
+
+describe("findCheckedIn", () => {
   const server = [g("1", "Jean KOUASSI", "SG"), g("2", "Awa Koné", "X", true)];
-  it("réapplique un pointage que le serveur n'a pas encore et le conserve", () => {
-    const r = m.mergePending(server, new Map([["1", g("1", "Jean KOUASSI", "SG", true)]]));
-    assert.equal(m.countPresent(r.guests), 2);
-    assert.equal(r.pending.size, 1);
-  });
-  it("abandonne le pointage quand le serveur le montre", () => {
-    const r = m.mergePending(server, new Map([["2", g("2", "Awa Koné", "X", true)]]));
-    assert.equal(r.pending.size, 0);
-    assert.equal(r.guests.length, 2);
-  });
-  it("ajoute une personne absente de la liste serveur, ignore l'id vide", () => {
-    const r = m.mergePending(server, new Map([["9", g("9", "Nouveau Venu", "Y", true)], ["", g("", "Fantôme", "", true)]]));
-    assert.equal(r.guests.length, 3);
-    assert.equal(r.pending.size, 1);
-  });
-  it("ne modifie pas ses arguments", () => {
-    const pending = new Map([["1", g("1", "Jean KOUASSI", "SG", true)]]);
-    m.mergePending(server, pending);
-    assert.equal(server[0].checkedIn, false);
-    assert.equal(pending.size, 1);
-  });
-  it("findCheckedIn : nom + entreprise, présent seulement", () => {
+  it("nom + entreprise, présent seulement", () => {
     assert.equal(m.findCheckedIn(server, "awa kone", "x")?.id, "2");
     assert.equal(m.findCheckedIn(server, "Jean Kouassi", "SG"), null);
     assert.equal(m.findCheckedIn(server, "Awa Koné", "Autre"), null);

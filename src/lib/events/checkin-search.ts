@@ -1,12 +1,7 @@
-// Fonctions pures du pointage de présence : recherche, regroupement, validation d'aide.
+// Fonctions pures du pointage de présence : recherche, validation d'aide.
 // Aucune dépendance (importé tel quel par les tests node) ; la vraie validation reste sur le serveur.
 
 export type CheckinGuestView = { id: string; fullName: string; company: string; checkedIn: boolean };
-
-export type CompanyGroup = { key: string; company: string; guests: CheckinGuestView[] };
-
-/** Libellé du groupe des invités sans entreprise. */
-export const NO_COMPANY_LABEL = "Autres invités";
 
 /** Minuscules, sans accents ni ponctuation, espaces réduits : « N’Guessan-Éric » → « n guessan eric ». */
 export function normalize(input: string): string {
@@ -34,43 +29,15 @@ export function matchesQuery(guest: Pick<CheckinGuestView, "fullName" | "company
   return tokens.every((t) => hay.includes(t));
 }
 
+/** Longueur minimale d'une recherche (lettres et chiffres, espaces non comptés) avant d'interroger le serveur. */
+export const MIN_QUERY_LENGTH = 3;
+
+export function queryLongEnough(query: string): boolean {
+  return normalize(query).replace(/ /g, "").length >= MIN_QUERY_LENGTH;
+}
+
 export function filterGuests<T extends Pick<CheckinGuestView, "fullName" | "company">>(guests: readonly T[], query: string): T[] {
   return guests.filter((g) => matchesQuery(g, query));
-}
-
-const cmp = (a: string, b: string) => normalize(a).localeCompare(normalize(b), "fr");
-
-/** Regroupe par entreprise (insensible à la casse et aux accents), entreprises puis personnes triées ; les sans-entreprise en dernier. */
-export function groupByCompany(guests: readonly CheckinGuestView[]): CompanyGroup[] {
-  const map = new Map<string, CompanyGroup>();
-  for (const g of guests) {
-    const label = g.company.trim().replace(/\s+/g, " ");
-    const key = normalize(label);
-    const k = key || "\u0000";
-    let group = map.get(k);
-    if (!group) {
-      group = { key: k, company: label || NO_COMPANY_LABEL, guests: [] };
-      map.set(k, group);
-    }
-    group.guests.push(g);
-  }
-  const groups = [...map.values()];
-  for (const group of groups) group.guests.sort((a, b) => cmp(a.fullName, b.fullName) || a.id.localeCompare(b.id));
-  groups.sort((a, b) => (a.key === "\u0000" ? 1 : b.key === "\u0000" ? -1 : cmp(a.company, b.company)));
-  return groups;
-}
-
-export function countPresent(guests: readonly CheckinGuestView[]): number {
-  return guests.reduce((n, g) => n + (g.checkedIn ? 1 : 0), 0);
-}
-
-/** Insère ou remplace un invité (mise à jour immédiate après un pointage, sans attendre le prochain rafraîchissement). */
-export function upsertGuest(guests: readonly CheckinGuestView[], guest: CheckinGuestView): CheckinGuestView[] {
-  const i = guests.findIndex((g) => g.id === guest.id);
-  if (i === -1) return [...guests, guest];
-  const next = guests.slice();
-  next[i] = guest;
-  return next;
 }
 
 // --- Inscription sur place : validation d'aide côté client ---
@@ -112,6 +79,18 @@ export function parseGuest(x: unknown): CheckinGuestView | null {
   return { id: o.id, fullName: o.fullName, company: typeof o.company === "string" ? o.company : "", checkedIn: o.checkedIn === true };
 }
 
+/** Réponse `search` : invités bien formés (sans id ignorés) et indicateur `more`, sinon null. */
+export function parseSearch(d: Record<string, unknown>): { guests: CheckinGuestView[]; more: boolean } | null {
+  const guests = parseGuestList(d.guests);
+  return guests ? { guests, more: d.more === true } : null;
+}
+
+/** Réponse `list` : compteurs entiers positifs et titre, sinon null. */
+export function parseCounts(d: Record<string, unknown>): { present: number; total: number } | null {
+  const ok = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
+  return ok(d.present) && ok(d.total) ? { present: d.present, total: d.total } : null;
+}
+
 /** Liste d'invités : null si ce n'est pas un tableau ; les entrées mal formées ou sans id sont ignorées. */
 export function parseGuestList(x: unknown): CheckinGuestView[] | null {
   if (!Array.isArray(x)) return null;
@@ -121,25 +100,6 @@ export function parseGuestList(x: unknown): CheckinGuestView[] | null {
     if (g && g.id) out.push(g);
   }
   return out;
-}
-
-/**
- * Fusionne une liste serveur avec les personnes pointées pendant la session (réponse serveur parfois plus ancienne).
- * Renvoie la liste fusionnée et les pointages encore à conserver (ceux que le serveur ne montre pas encore comme présents).
- */
-export function mergePending(
-  list: readonly CheckinGuestView[],
-  pending: ReadonlyMap<string, CheckinGuestView>,
-): { guests: CheckinGuestView[]; pending: Map<string, CheckinGuestView> } {
-  let guests = list.slice();
-  const remaining = new Map<string, CheckinGuestView>();
-  for (const [id, g] of pending) {
-    if (!id) continue;
-    if (list.find((x) => x.id === id)?.checkedIn) continue;
-    guests = upsertGuest(guests, { ...g, checkedIn: true });
-    remaining.set(id, g);
-  }
-  return { guests, pending: remaining };
 }
 
 /** Cherche une personne déjà pointée par nom et entreprise (insensible à la casse et aux accents). */
