@@ -56,7 +56,7 @@ export function validateRegistration(body: unknown): { ok: true; data: Registrat
 export type WalkInFields = { fullName: string; company: string; jobTitle: string; phone: string; email: string };
 export type WalkInFieldErrors = Partial<Record<keyof WalkInFields, string>>;
 
-/** Inscription sur place : nom, entreprise, fonction et téléphone requis ; e-mail facultatif mais valide s'il est fourni. */
+/** Inscription sur place : nom, entreprise, fonction, téléphone et e-mail valide requis. */
 export function validateWalkIn(body: unknown): { ok: true; data: WalkInFields } | { ok: false; errors: WalkInFieldErrors } {
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const errors: WalkInFieldErrors = {};
