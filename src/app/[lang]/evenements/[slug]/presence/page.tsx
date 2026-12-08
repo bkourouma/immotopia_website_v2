@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckinDesk } from "@/components/events/checkin-desk";
 import { venueText } from "@/components/events/event-ui";
-import { checkinKeyValid, listCheckinGuests } from "@/lib/events/service";
+import { checkinKeyValid, countCheckinGuests } from "@/lib/events/service";
 import { formatDateFr, formatTimeFr } from "@/lib/events/time";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +35,7 @@ export default async function PresencePage({ params, searchParams }: PageProps<"
         title={event.title}
         dateLabel={`${formatDateFr(event.startsAt, event.timezone)}, ${formatTimeFr(event.startsAt, event.timezone)}`}
         placeLabel={venueText(event)}
-        initialGuests={listCheckinGuests(event.id)}
+        initialCounts={countCheckinGuests(event.id)}
       />
     </main>
   );

@@ -1,16 +1,17 @@
 // Pointage de présence le jour J : POST { slug, key, action, … }. Sans compte : l'accès est protégé par la clé secrète de l'événement.
-// Actions : « list » (liste minimale des invités), « checkin » (pointer un invité), « walkin » (inscription sur place).
+// Actions : « list » (titre et compteurs), « search » (recherche d'invités par saisie, côté serveur), « checkin » (pointer un invité), « walkin » (inscription sur place).
 // Protections : même origine, limites de débit par IP (générale et sur les clés invalides), réponse d'erreur identique pour
 // toute clé ou tout lien invalide, champ piège, aucune donnée personnelle superflue, aucun e-mail, aucune clé journalisée.
 // Imports relatifs avec extension : le test charge cette route sans l'alias « @/ ».
 
 import { allow, clientIp } from "../../../../lib/events/rate-limit.ts";
 import { jsonNoStore, readJson, sameOrigin } from "../../../../lib/events/request.ts";
-import { checkIn, checkinKeyValid, listCheckinGuests, walkInCheckin } from "../../../../lib/events/service.ts";
+import { checkIn, checkinKeyValid, countCheckinGuests, searchCheckinGuests, walkInCheckin } from "../../../../lib/events/service.ts";
 import { formatDateFr, formatTimeFr } from "../../../../lib/events/time.ts";
 import { clean, validateWalkIn } from "../../../../lib/events/validation.ts";
 
 const WINDOW = 10 * 60 * 1000;
+const MAX_QUERY = 80;
 const TOO_MANY = "Trop de requêtes. Réessayez dans quelques instants.";
 const FIELDS_ERROR = "Certains champs sont à corriger.";
 
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
   if (!body || typeof body.slug !== "string" || typeof body.key !== "string") return jsonNoStore({ error: "Requête invalide." }, 400);
 
   const ip = clientIp(request.headers);
-  if (!allow(`checkin:ip:${ip}`, 300, WINDOW)) return jsonNoStore({ error: TOO_MANY }, 429);
+  if (!allow(`checkin:ip:${ip}`, 2000, WINDOW)) return jsonNoStore({ error: TOO_MANY }, 429);
 
   try {
     const event = checkinKeyValid(body.slug, body.key);
@@ -35,7 +36,6 @@ export async function POST(request: Request) {
 
     switch (body.action) {
       case "list": {
-        const guests = listCheckinGuests(event.id);
         return jsonNoStore({
           ok: true,
           event: {
@@ -43,10 +43,14 @@ export async function POST(request: Request) {
             startsAt: event.startsAt,
             startsAtLabel: `${formatDateFr(event.startsAt, event.timezone)} à ${formatTimeFr(event.startsAt, event.timezone)}`,
           },
-          guests,
-          present: guests.filter((g) => g.checkedIn).length,
-          total: guests.length,
+          ...countCheckinGuests(event.id),
         });
+      }
+
+      case "search": {
+        if (typeof body.query !== "string" || body.query.length > MAX_QUERY) return jsonNoStore({ error: "Recherche invalide." }, 400);
+        if (!allow(`checkin:search:${ip}`, 600, WINDOW)) return jsonNoStore({ error: TOO_MANY }, 429);
+        return jsonNoStore({ ok: true, ...searchCheckinGuests(event.id, body.query) });
       }
 
       case "checkin": {

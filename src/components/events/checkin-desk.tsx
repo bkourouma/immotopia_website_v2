@@ -1,16 +1,13 @@
 "use client";
 
 import { ArrowLeft, Check, CheckCircle2, Loader2, Search, UserPlus, WifiOff, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  countPresent,
-  filterGuests,
   findCheckedIn,
-  groupByCompany,
-  mergePending,
+  parseCounts,
   parseGuest,
-  parseGuestList,
-  upsertGuest,
+  parseSearch,
+  queryLongEnough,
   validateWalkin,
   type CheckinGuestView as Guest,
   type WalkinField,
@@ -23,29 +20,31 @@ type Props = {
   title: string;
   dateLabel: string;
   placeLabel: string;
-  initialGuests: Guest[];
+  initialCounts: Counts;
 };
 
 // --- Petit client typé de /api/events/checkin (contrat du lot 2) ---
 
-type ListResponse = { guests: Guest[] };
+type Counts = { present: number; total: number };
+type SearchResponse = { guests: Guest[]; more: boolean };
 type ArrivalResponse = { alreadyCheckedIn: boolean; guest: Guest };
 type ApiResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string; fields?: Record<string, string> };
 
-const parseList = (d: Record<string, unknown>): ListResponse | null => {
-  const guests = parseGuestList(d.guests);
-  return guests ? { guests } : null;
-};
 const parseArrival = (d: Record<string, unknown>): ArrivalResponse | null => {
   const guest = parseGuest(d.guest);
   return guest ? { alreadyCheckedIn: d.alreadyCheckedIn === true, guest } : null;
 };
 
 /** Appel POST typé. Une réponse mal formée devient une erreur (statut 502), jamais une exception. */
-async function post<T>(body: Record<string, unknown>, parse: (d: Record<string, unknown>) => T | null): Promise<ApiResult<T>> {
+async function post<T>(body: Record<string, unknown>, parse: (d: Record<string, unknown>) => T | null, outer?: AbortSignal): Promise<ApiResult<T>> {
   // AbortController + setTimeout plutôt qu'AbortSignal.timeout : absent des anciens iPad.
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
+  const onOuterAbort = () => ctrl.abort();
+  if (outer) {
+    if (outer.aborted) ctrl.abort();
+    else outer.addEventListener("abort", onOuterAbort);
+  }
   try {
     const res = await fetch("/api/events/checkin", {
       method: "POST",
@@ -68,6 +67,7 @@ async function post<T>(body: Record<string, unknown>, parse: (d: Record<string, 
     return { ok: false, status: 0, error: "" };
   } finally {
     clearTimeout(timer);
+    outer?.removeEventListener("abort", onOuterAbort);
   }
 }
 
@@ -85,9 +85,13 @@ const inputCls = `mt-2 block min-h-14 w-full rounded-2xl border-2 border-ink-900
 const primaryBtn = `inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-brand-600 px-6 py-4 text-xl font-bold text-white motion-safe:transition hover:bg-brand-500 disabled:opacity-60 ${focusRing}`;
 const secondaryBtn = `inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ink-900/25 bg-white px-5 py-3 text-lg font-semibold text-ink-900 motion-safe:transition hover:border-brand-600 hover:text-brand-600 disabled:opacity-60 ${focusRing}`;
 
-export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, initialGuests }: Props) {
-  const [guests, setGuests] = useState<Guest[]>(initialGuests);
+export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, initialCounts }: Props) {
+  const [counts, setCounts] = useState<Counts>(initialCounts);
   const [query, setQuery] = useState("");
+  const [results, setResults] = useState<{ guests: Guest[]; more: boolean; query: string } | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [searchLost, setSearchLost] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
   const [view, setView] = useState<"list" | "walkin">("list");
   const [selected, setSelected] = useState<Guest | null>(null);
   const [welcome, setWelcome] = useState<{ name: string; already: boolean } | null>(null);
@@ -102,33 +106,37 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
   const doneRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const savedScroll = useRef(0);
-  const inflight = useRef(false);
+  const refreshSeq = useRef(0);
   const lock = useRef(false);
   const connRef = useRef<"ok" | "lost" | "invalid">("ok");
-  /** Personnes pointées pendant cette session : conservées si une liste serveur plus ancienne arrive après coup. */
-  const pending = useRef(new Map<string, Guest>());
 
-  const applyServerList = useCallback((list: Guest[]) => {
-    const merged = mergePending(list, pending.current);
-    pending.current = merged.pending;
-    setGuests(merged.guests);
+  const setConnection = useCallback((next: "ok" | "lost" | "invalid") => {
+    connRef.current = next;
+    setConn(next);
   }, []);
 
-  const refresh = useCallback(async () => {
-    if (inflight.current) return;
-    inflight.current = true;
-    const r = await post({ slug, key: eventKey, action: "list" }, parseList);
-    inflight.current = false;
-    if (r.ok) {
-      applyServerList(r.data.guests);
-      connRef.current = "ok";
-      setConn("ok");
-    } else {
-      const next = r.status === 404 || r.status === 401 || r.status === 403 ? "invalid" : "lost";
-      connRef.current = next;
-      setConn(next);
+  /** Change la saisie ; sous 3 caractères, résultats et états de recherche sont remis à zéro. */
+  const changeQuery = useCallback((value: string) => {
+    setQuery(value);
+    if (!queryLongEnough(value)) {
+      setResults(null);
+      setSearching(false);
+      setSearchLost(false);
     }
-  }, [slug, eventKey, applyServerList]);
+  }, []);
+
+  /** Compteurs : une réponse plus ancienne que la dernière demande est ignorée. */
+  const refresh = useCallback(async () => {
+    const seq = ++refreshSeq.current;
+    const r = await post({ slug, key: eventKey, action: "list" }, parseCounts);
+    if (seq !== refreshSeq.current) return;
+    if (r.ok) {
+      setCounts(r.data);
+      setConnection("ok");
+    } else {
+      setConnection(r.status === 404 || r.status === 401 || r.status === 403 ? "invalid" : "lost");
+    }
+  }, [slug, eventKey, setConnection]);
 
   // Rafraîchissement automatique : toutes les 20 s, plus vite après une coupure ; mis en pause onglet masqué.
   useEffect(() => {
@@ -151,12 +159,44 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
     };
   }, [refresh]);
 
+  // Recherche côté serveur dès 3 caractères : délai de 250 ms, requête précédente annulée, réponses obsolètes ignorées.
+  useEffect(() => {
+    const q = query.trim();
+    if (!queryLongEnough(q)) return;
+    const ctrl = new AbortController();
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    const timer = setTimeout(async () => {
+      setSearching(true);
+      const r = await post<SearchResponse>({ slug, key: eventKey, action: "search", query: q }, parseSearch, ctrl.signal);
+      // Saisie plus récente ou démontage : réponse obsolète, ignorée.
+      if (ctrl.signal.aborted) return;
+      setSearching(false);
+      if (r.ok) {
+        setResults({ ...r.data, query: q });
+        setSearchLost(false);
+        if (connRef.current === "lost") setConnection("ok");
+      } else if (r.status === 404 || r.status === 401 || r.status === 403) {
+        setConnection("invalid");
+        setResults(null);
+      } else {
+        // Connexion perdue, limite atteinte ou erreur : on garde la saisie et on réessaie.
+        setSearchLost(true);
+        retry = setTimeout(() => setRetryTick((n) => n + 1), r.status === 429 ? 6000 : 3000);
+      }
+    }, 250);
+    return () => {
+      ctrl.abort();
+      clearTimeout(timer);
+      if (retry) clearTimeout(retry);
+    };
+  }, [query, retryTick, slug, eventKey, setConnection]);
+
   // Focus automatique du champ de recherche sur tablette seulement (pas de clavier forcé sur mobile).
   useEffect(() => {
     if (window.matchMedia("(min-width: 768px)").matches) searchRef.current?.focus();
   }, []);
 
-  // Défilement : haut de page pour le formulaire, position retrouvée au retour à la liste.
+  // Défilement : haut de page pour le formulaire, position retrouvée au retour à la recherche.
   useEffect(() => {
     window.scrollTo(0, view === "list" ? savedScroll.current : 0);
   }, [view]);
@@ -178,11 +218,11 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
   const finishWelcome = useCallback(() => {
     setWelcome(null);
     setAnnounce("");
-    setQuery("");
+    changeQuery("");
     setView("list");
     window.scrollTo(0, 0);
     if (window.matchMedia("(min-width: 768px)").matches) searchRef.current?.focus();
-  }, []);
+  }, [changeQuery]);
 
   useEffect(() => {
     if (!welcome) return;
@@ -191,18 +231,19 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
     return () => clearTimeout(id);
   }, [welcome, finishWelcome]);
 
-  const filtered = useMemo(() => filterGuests(guests, query), [guests, query]);
-  const groups = useMemo(() => groupByCompany(filtered), [filtered]);
-  const present = countPresent(guests);
-  const total = guests.length;
+  const present = counts.present;
+  const total = counts.total;
+  const q = query.trim();
+  const longEnough = queryLongEnough(q);
+  const shown = longEnough && results ? results : null;
 
-  function recordArrival(guest: Guest, already: boolean) {
-    // Id vide = faux succès du champ piège : aucun invité fantôme dans la liste locale.
-    if (guest.id) {
-      pending.current.set(guest.id, guest);
-      setGuests((prev) => upsertGuest(prev, guest));
+  function recordArrival(guest: Guest, already: boolean, created = false) {
+    // Id vide = faux succès du champ piège : aucun compteur modifié.
+    if (guest.id && !already) {
+      setCounts((c) => ({ present: c.present + 1, total: c.total + (created ? 1 : 0) }));
     }
     setSelected(null);
+    changeQuery("");
     setView("list");
     setWelcome({ name: guest.fullName.trim(), already });
     setAnnounce(`Bienvenue, ${guest.fullName.trim()}. Votre présence est enregistrée.`);
@@ -236,21 +277,23 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
       recordArrival({ ...r.data.guest, checkedIn: true }, r.data.alreadyCheckedIn);
     } else {
       setDialogError(friendlyError(r.status, r.error));
-      if (r.status === 404 || r.status === 409) void refresh();
+      if (r.status === 404 || r.status === 409) {
+        void refresh();
+        setRetryTick((n) => n + 1);
+      }
     }
   }
 
-  /** Après un délai dépassé : relit la liste et cherche la personne (nom + entreprise) pour éviter un doublon. "unknown" = liste illisible. */
+  /** Après un délai dépassé : cherche la personne (nom + entreprise) côté serveur pour éviter un doublon. "unknown" = recherche impossible. */
   async function findAfterTimeout(fullName: string, company: string): Promise<Guest | null | "unknown"> {
-    const r = await post({ slug, key: eventKey, action: "list" }, parseList);
+    const r = await post<SearchResponse>({ slug, key: eventKey, action: "search", query: `${fullName} ${company}`.slice(0, 80) }, parseSearch);
     if (!r.ok) return "unknown";
-    applyServerList(r.data.guests);
     return findCheckedIn(r.data.guests, fullName, company);
   }
 
   function openWalkin() {
     savedScroll.current = window.scrollY;
-    setWalkinName(query.trim());
+    setWalkinName(q);
     setView("walkin");
   }
 
@@ -281,7 +324,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
               <p className="mt-1 text-lg text-ink-900/75">
                 {dateLabel} · {placeLabel}
               </p>
-              <p className="mt-4 text-xl font-semibold">Bienvenue ! Touchez votre nom pour confirmer votre présence.</p>
+              <p className="mt-4 text-xl font-semibold">Bienvenue ! Saisissez votre nom ou celui de votre entreprise</p>
               <p className="mt-2 text-lg text-ink-900/70">
                 {present} {present > 1 ? "présents" : "présent"} sur {total} {total > 1 ? "invités" : "invité"}
               </p>
@@ -316,7 +359,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
                   aria-label="Rechercher votre nom ou votre entreprise"
                   placeholder="Votre nom ou entreprise"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => changeQuery(e.target.value)}
                   className={`block min-h-16 w-full rounded-2xl border-2 border-ink-900/30 bg-white py-3 pr-16 pl-14 text-xl text-ink-900 placeholder:text-ink-900/55 focus:border-brand-600 ${focusRing}`}
                 />
                 {query && (
@@ -324,7 +367,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
                     type="button"
                     aria-label="Effacer la recherche"
                     onClick={() => {
-                      setQuery("");
+                      changeQuery("");
                       searchRef.current?.focus();
                     }}
                     className={`absolute top-1/2 right-1.5 grid size-14 -translate-y-1/2 place-items-center rounded-xl text-ink-900/70 hover:text-ink-900 ${focusRing}`}
@@ -337,14 +380,28 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
             </div>
 
             <div aria-live="polite" className="sr-only">
-              {query.trim() ? (filtered.length === 0 ? "Aucun résultat." : `${filtered.length} résultat${filtered.length > 1 ? "s" : ""}.`) : ""}
+              {shown ? (shown.guests.length === 0 ? "Aucun résultat." : `${shown.guests.length} résultat${shown.guests.length > 1 ? "s" : ""}.`) : ""}
             </div>
 
-            {groups.length === 0 ? (
-              <div className="mt-4 rounded-3xl bg-white p-6 text-center ring-2 ring-ink-900/10 sm:p-8">
-                <p className="text-xl font-semibold text-balance">
-                  {query.trim() ? <>Aucun invité ne correspond à « {query.trim()} ».</> : "La liste des invités est vide pour le moment."}
-                </p>
+            <div className="mt-2 min-h-8 px-1 text-lg text-ink-900/65">
+              {!longEnough ? (
+                "Tapez au moins 3 lettres de votre nom ou de votre entreprise"
+              ) : searchLost ? (
+                <span className="flex items-center gap-2 font-medium text-amber-900">
+                  <WifiOff className="size-5 shrink-0" aria-hidden />
+                  Connexion perdue, nouvel essai…
+                </span>
+              ) : searching ? (
+                <span className="flex items-center gap-2">
+                  <Loader2 className="size-5 animate-spin motion-reduce:animate-none" aria-hidden />
+                  Recherche…
+                </span>
+              ) : null}
+            </div>
+
+            {longEnough && shown && shown.guests.length === 0 && shown.query === q ? (
+              <div className="mt-2 rounded-3xl bg-white p-6 text-center ring-2 ring-ink-900/10 sm:p-8">
+                <p className="text-xl font-semibold text-balance">Aucun invité trouvé pour « {shown.query} »</p>
                 <p className="mt-2 text-lg text-ink-900/70">Pas de souci, vous pouvez vous inscrire en quelques secondes.</p>
                 <button type="button" onClick={openWalkin} className={`${primaryBtn} mt-5`}>
                   <UserPlus className="size-7 shrink-0" aria-hidden />
@@ -352,39 +409,40 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
                 </button>
               </div>
             ) : (
-              <div className="mt-2 space-y-8">
-                {groups.map((group) => (
-                  <section key={group.key} aria-labelledby={`co-${group.key.replace(/\W+/g, "-")}`}>
-                    <h2 id={`co-${group.key.replace(/\W+/g, "-")}`} className="px-1 pb-2 text-lg font-bold tracking-wide text-brand-600 uppercase">
-                      {group.company}
-                    </h2>
-                    <ul className="space-y-3">
-                      {group.guests.map((g) => (
-                        <li key={g.id}>
-                          {g.checkedIn ? (
-                            <div className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-emerald-100 px-5 py-3 text-xl font-semibold text-emerald-950 ring-2 ring-emerald-700/40">
-                              <span>{g.fullName}</span>
-                              <span className="flex shrink-0 items-center gap-2 text-lg font-bold text-emerald-800">
-                                <Check className="size-6" aria-hidden />
-                                Présent(e)
-                              </span>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={(e) => openGuest(g, e.currentTarget)}
-                              className={`flex min-h-16 w-full items-center rounded-2xl bg-white px-5 py-3 text-left text-xl font-semibold text-ink-900 ring-2 ring-ink-900/20 motion-safe:transition hover:ring-brand-500 active:bg-brand-50 ${focusRing}`}
-                            >
-                              {g.fullName}
-                            </button>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-                <div className="pt-2">{walkinCta}</div>
-              </div>
+              longEnough &&
+              shown &&
+              shown.guests.length > 0 && (
+                <div className="mt-2 space-y-4">
+                  <ul className="space-y-3">
+                    {shown.guests.map((g) => (
+                      <li key={g.id}>
+                        {g.checkedIn ? (
+                          <div className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-emerald-100 px-5 py-3 text-emerald-950 ring-2 ring-emerald-700/40">
+                            <span>
+                              <span className="block text-xl font-semibold">{g.fullName}</span>
+                              {g.company && <span className="block text-lg text-emerald-900/80">{g.company}</span>}
+                            </span>
+                            <span className="flex shrink-0 items-center gap-2 text-lg font-bold text-emerald-800">
+                              <Check className="size-6" aria-hidden />
+                              Présent(e)
+                            </span>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => openGuest(g, e.currentTarget)}
+                            className={`flex min-h-16 w-full flex-col items-start justify-center rounded-2xl bg-white px-5 py-3 text-left text-ink-900 ring-2 ring-ink-900/20 motion-safe:transition hover:ring-brand-500 active:bg-brand-50 ${focusRing}`}
+                          >
+                            <span className="text-xl font-semibold">{g.fullName}</span>
+                            {g.company && <span className="text-lg text-ink-900/70">{g.company}</span>}
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {shown.more && <p className="px-1 text-lg font-medium text-ink-900/75">Précisez votre saisie pour voir les autres résultats</p>}
+                </div>
+              )
             )}
           </div>
 
@@ -394,7 +452,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
               eventKey={eventKey}
               initialName={walkinName}
               onBack={backToList}
-              onDone={(guest) => recordArrival(guest, false)}
+              onDone={(guest) => recordArrival(guest, false, true)}
               findAfterTimeout={findAfterTimeout}
             />
           )}
@@ -450,7 +508,7 @@ export function CheckinDesk({ slug, eventKey, title, dateLabel, placeLabel, init
           >
             Terminé
           </button>
-          <p className="mt-4 text-lg text-white/90">Retour automatique à la liste dans quelques secondes.</p>
+          <p className="mt-4 text-lg text-white/90">Retour automatique à l&apos;accueil dans quelques secondes.</p>
         </div>
       )}
     </>
@@ -585,7 +643,7 @@ function WalkinForm({
     <div className="pt-4 pb-8 sm:pt-6">
       <button type="button" onClick={onBack} className={`${secondaryBtn} w-auto`}>
         <ArrowLeft className="size-6" aria-hidden />
-        Retour à la liste
+        Retour à la recherche
       </button>
       <h1 ref={headingRef} tabIndex={-1} className="mt-5 font-display text-3xl font-bold outline-none">
         M&apos;inscrire sur place

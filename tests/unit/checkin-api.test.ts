@@ -91,24 +91,77 @@ describe("accès et validation de la requête", () => {
   });
 });
 
+const searchGuests = async (query: string, extra: Record<string, unknown> = {}) => (await call(ok({ action: "search", query, ...extra }))).json.guests;
+
 describe("list", () => {
-  it("ne renvoie que les 4 champs par invité, sans clé ni coordonnées", async () => {
-    svc.registerForEvent(SLUG, online(1));
+  it("ne renvoie que le titre et les compteurs, jamais la liste des invités", async () => {
+    const a = svc.registerForEvent(SLUG, online(1)).registration;
     svc.registerForEvent(SLUG, online(2));
-    const g = (await call(ok({ action: "list" }))).json.guests;
-    await call(ok({ action: "checkin", registrationId: g[0].id }));
+    await call(ok({ action: "checkin", registrationId: a.id }));
     const r = await call(ok({ action: "list" }));
     assert.equal(r.status, 200);
     assert.equal(r.json.ok, true);
     assert.equal(r.json.total, 2);
     assert.equal(r.json.present, 1);
-    for (const x of r.json.guests) assert.deepEqual(Object.keys(x).sort(), ["checkedIn", "company", "fullName", "id"]);
-    assert.deepEqual(Object.keys(r.json).sort(), ["event", "guests", "ok", "present", "total"]);
+    assert.deepEqual(Object.keys(r.json).sort(), ["event", "ok", "present", "total"]);
     assert.deepEqual(Object.keys(r.json.event).sort(), ["startsAt", "startsAtLabel", "title"]);
     assert.equal(r.json.event.startsAtLabel, "Jeudi 10 décembre 2026 à 09h00");
-    assert.ok(!r.text.includes(key));
-    assert.ok(!r.text.includes("@example.ci"));
-    assert.ok(!r.text.includes("+225"));
+    for (const needle of [key, "@example.ci", "+225", "Invité", "Société"]) assert.ok(!r.text.includes(needle), needle);
+  });
+});
+
+describe("search", () => {
+  it("renvoie les invités correspondants (4 champs), more et rien d'autre", async () => {
+    svc.registerForEvent(SLUG, online(1));
+    svc.registerForEvent(SLUG, online(2));
+    const r = await call(ok({ action: "search", query: "numero1" }));
+    assert.equal(r.status, 200);
+    assert.deepEqual(Object.keys(r.json).sort(), ["guests", "more", "ok"]);
+    assert.equal(r.json.ok, true);
+    assert.equal(r.json.more, false);
+    assert.equal(r.json.guests.length, 1);
+    assert.deepEqual(Object.keys(r.json.guests[0]).sort(), ["checkedIn", "company", "fullName", "id"]);
+    assert.equal(r.json.guests[0].fullName, "Invité Numéro1");
+    for (const needle of [key, "@example.ci", "+225"]) assert.ok(!r.text.includes(needle), needle);
+  });
+
+  it("limite à 6 résultats et signale more", async () => {
+    for (let i = 1; i <= 8; i++) svc.registerForEvent(SLUG, online(i));
+    const r = await call(ok({ action: "search", query: "invite" }));
+    assert.equal(r.json.guests.length, 6);
+    assert.equal(r.json.more, true);
+  });
+
+  it("moins de 3 caractères : liste vide ; plus de 80 : 400 ; query absente : 400", async () => {
+    svc.registerForEvent(SLUG, online(1));
+    for (const q of ["", "in", "  i "]) assert.deepEqual(await searchGuests(q), [], q);
+    assert.equal((await call(ok({ action: "search", query: "a".repeat(80) }))).status, 200);
+    const long = await call(ok({ action: "search", query: "a".repeat(81) }));
+    assert.equal(long.status, 400);
+    assert.equal((await call(ok({ action: "search" }))).status, 400);
+    assert.equal((await call(ok({ action: "search", query: 12 }))).status, 400);
+  });
+
+  it("même 404 identique pour une clé invalide", async () => {
+    const wrong = await call({ slug: SLUG, key: "mauvaise", action: "search", query: "invite" });
+    const list = await call({ slug: SLUG, key: "mauvaise", action: "list" });
+    assert.equal(wrong.status, 404);
+    assert.equal(wrong.text, list.text);
+    assert.equal((await call({ slug: SLUG, key: "", action: "search", query: "invite" })).text, list.text);
+  });
+
+  it("refuse une mauvaise origine", async () => {
+    assert.equal((await call(ok({ action: "search", query: "invite" }), { origin: "http://evil.example" })).status, 403);
+  });
+
+  it("limite dédiée : 600 recherches puis 429, sans bloquer les autres actions ni les autres IP", async () => {
+    let last = 0;
+    for (let i = 0; i < 600; i++) last = (await call(ok({ action: "search", query: "inv" }), { ip: "6.6.6.6" })).status;
+    assert.equal(last, 200);
+    const r = await call(ok({ action: "search", query: "inv" }), { ip: "6.6.6.6" });
+    assert.deepEqual([r.status, r.json.error], [429, "Trop de requêtes. Réessayez dans quelques instants."]);
+    assert.equal((await call(ok({ action: "list" }), { ip: "6.6.6.6" })).status, 200);
+    assert.equal((await call(ok({ action: "search", query: "inv" }), { ip: "6.6.6.7" })).status, 200);
   });
 });
 
@@ -194,9 +247,9 @@ describe("limites de débit", () => {
     assert.equal((await call(ok({ action: "list" }), { ip: "8.8.8.8" })).status, 200);
   });
 
-  it("bloque au-delà de 300 requêtes depuis une même IP", async () => {
+  it("bloque au-delà de 2000 requêtes depuis une même IP", async () => {
     let last = 0;
-    for (let i = 0; i < 300; i++) last = (await call(ok({ action: "list" }), { ip: "7.7.7.7" })).status;
+    for (let i = 0; i < 2000; i++) last = (await call(ok({ action: "list" }), { ip: "7.7.7.7" })).status;
     assert.equal(last, 200);
     const r = await call(ok({ action: "list" }), { ip: "7.7.7.7" });
     assert.deepEqual([r.status, r.json.error], [429, "Trop de requêtes. Réessayez dans quelques instants."]);
