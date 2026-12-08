@@ -27,8 +27,8 @@ export const matinales: EventInput = {
   venueCity: "Abidjan",
   venueDistrict: "Plateau",
   venueStatus: "provisional", // cotation en cours : à passer en « confirmé » après validation administrative
-  capacity: 30,
-  directSeats: 10, // 10 inscrits directs par téléphone déduits des 30 places
+  capacity: 40,
+  directSeats: 10, // 10 inscrits directs par téléphone déduits des 40 places
   maxPerCompany: 2, // une place par inscription ; au-delà de 2 par entreprise, liste d'attente
   waitlistEnabled: true,
   showRemaining: true,
@@ -53,7 +53,7 @@ export const matinales: EventInput = {
     { time: "10h15 – 10h35", label: "Questions et échanges" },
     { time: "10h35 – 11h00", label: "Présentation de l'offre spéciale et cocktail" },
   ],
-  practicalInfo: "Participation gratuite, sur inscription, dans la limite des places disponibles (30). Accueil dès 08h45. Le lieu est en cours de confirmation : il vous sera communiqué par e-mail.",
+  practicalInfo: "Participation gratuite, sur inscription, dans la limite des places disponibles (40). Accueil dès 08h45. Le lieu est en cours de confirmation : il vous sera communiqué par e-mail.",
   promo: {
     visible: true,
     title: "Offre Privilège ImmoTopia",
