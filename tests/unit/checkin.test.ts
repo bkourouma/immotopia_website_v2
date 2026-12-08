@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { randomBytes, randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -27,18 +28,35 @@ const online = (n: number, extra: Record<string, unknown> = {}) => ({
   consentMarketing: false,
   ...extra,
 });
-const walk = (extra: Record<string, unknown> = {}) => ({
-  fullName: "Kofi Mensah",
-  company: "Agence Cocody",
-  jobTitle: "Gérant",
-  phone: "+225 07 08 09 10 11",
-  ...extra,
-});
+// L'e-mail est obligatoire à l'inscription sur place : par défaut il est dérivé du nom, donc distinct d'une personne à l'autre.
+const walk = (extra: Record<string, unknown> = {}) => {
+  const fullName = String(extra.fullName ?? "Kofi Mensah");
+  return {
+    fullName,
+    company: "Agence Cocody",
+    jobTitle: "Gérant",
+    email: `${fullName.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@example.ci`,
+    phone: "+225 07 08 09 10 11",
+    ...extra,
+  };
+};
 
 function seed(overrides: Record<string, unknown> = {}) {
   return svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true).event;
 }
 const count = (sql: string, ...args: unknown[]) => Number((dbm.getDb().prepare(sql).get(...args) as { n: number }).n);
+
+/** Inscription sur place SANS e-mail, insérée directement en base : la saisie l'interdit désormais, mais des données existantes ou historiques peuvent en contenir. */
+function insertWalkInNoEmail(eventId: string, fullName: string) {
+  const id = randomUUID();
+  const ts = new Date().toISOString();
+  const reference = `SP-${id.slice(0, 8)}`;
+  dbm.getDb().prepare(
+    `INSERT INTO event_registrations (id, reference, event_id, full_name, company, job_title, email, phone, activity, seats, comment, status, attendance, source, checked_in_at, waitlist_reason, company_key, cancel_token, created_at, updated_at)
+     VALUES (?,?,?,?,?,?,?,?,?,1,'','confirmed','present','onsite',?,'',?,?,?,?)`,
+  ).run(id, reference, eventId, fullName, "Agence Cocody", "Gérant", "", "+225 07 08 09 10 11", "Autre", ts, "agence cocody", randomBytes(18).toString("base64url"), ts, ts);
+  return id;
+}
 
 beforeEach(() => {
   dbm.closeDb();
@@ -79,9 +97,9 @@ describe("migration du pointage", () => {
 
       // L'unicité reste appliquée pour un vrai e-mail, mais pas pour les e-mails vides.
       assert.equal(svc.registerForEvent(SLUG, online(1)).code, "duplicate");
-      const a = svc.walkInCheckin(ev.id, walk({ fullName: "Sans Mail Un" }));
-      const b = svc.walkInCheckin(ev.id, walk({ fullName: "Sans Mail Deux" }));
-      assert.equal(a.ok && b.ok, true);
+      const a = insertWalkInNoEmail(ev.id, "Sans Mail Un");
+      const b = insertWalkInNoEmail(ev.id, "Sans Mail Deux");
+      assert.notEqual(a, b);
     } finally {
       dbm.closeDb();
       process.env.EVENTS_DB_PATH = previous;
@@ -380,16 +398,25 @@ describe("inscription sur place", () => {
     assert.equal(svc.listCheckinGuests(ev.id)[0].checkedIn, true);
   });
 
-  it("accepte l'absence d'e-mail, et deux personnes sans e-mail ne se bloquent pas", () => {
+  it("refuse l'absence d'e-mail ou un e-mail invalide, sans rien enregistrer", () => {
     const ev = seed();
-    const a = svc.walkInCheckin(ev.id, walk({ fullName: "Personne Un" }));
-    const b = svc.walkInCheckin(ev.id, walk({ fullName: "Personne Deux", email: "" }));
-    assert.equal(a.ok && b.ok, true);
-    const ra = svc.getRegistration(a.guest.id);
-    const rb = svc.getRegistration(b.guest.id);
+    for (const email of [undefined, "", "   ", "pas-un-mail"]) {
+      const res = svc.walkInCheckin(ev.id, walk({ email }));
+      assert.equal(res.ok, false);
+      assert.equal(res.code, "invalid");
+      assert.ok(res.errors.email);
+    }
+    assert.equal(count("SELECT COUNT(*) AS n FROM event_registrations"), 0);
+  });
+
+  it("la base tolère plusieurs inscriptions à e-mail vide (données existantes)", () => {
+    const ev = seed();
+    const a = insertWalkInNoEmail(ev.id, "Personne Un");
+    const b = insertWalkInNoEmail(ev.id, "Personne Deux");
+    const ra = svc.getRegistration(a);
+    const rb = svc.getRegistration(b);
     assert.equal(ra.email, "");
     assert.notEqual(ra.id, rb.id);
-    assert.notEqual(ra.reference, rb.reference);
     assert.equal(svc.listCheckinGuests(ev.id).length, 2);
   });
 
@@ -447,7 +474,9 @@ describe("inscription sur place", () => {
     assert.deepEqual(Object.keys(bad.errors).sort(), ["company", "email", "fullName", "jobTitle", "phone"]);
     const ok = val.validateWalkIn(walk({ fullName: "Li" }));
     assert.equal(ok.ok, true);
-    assert.equal(val.validateWalkIn(walk({ email: undefined })).data.email, "");
+    const missing = val.validateWalkIn(walk({ email: undefined }));
+    assert.equal(missing.ok, false);
+    assert.ok(missing.errors.email);
     assert.equal(val.validateWalkIn(walk({ email: "x@y" })).ok, false);
     assert.equal(count("SELECT COUNT(*) AS n FROM event_registrations"), 0);
   });
@@ -461,18 +490,17 @@ describe("inscription sur place", () => {
 describe("annulation et export après inscription sur place sans e-mail", () => {
   it("réactiver un inscrit sur place annulé et sans e-mail réussit", () => {
     const ev = seed();
-    const a1 = svc.walkInCheckin(ev.id, walk({ fullName: "Sans Mail Un" }));
-    const a2 = svc.walkInCheckin(ev.id, walk({ fullName: "Sans Mail Deux" }));
-    assert.equal(a1.ok && a2.ok, true);
-    svc.cancelRegistration(a1.guest.id);
-    const res = svc.confirmRegistration(a1.guest.id);
+    const a1 = insertWalkInNoEmail(ev.id, "Sans Mail Un");
+    insertWalkInNoEmail(ev.id, "Sans Mail Deux");
+    svc.cancelRegistration(a1);
+    const res = svc.confirmRegistration(a1);
     assert.equal(res.ok, true);
     assert.equal(res.registration.status, "confirmed");
   });
 
   it("l'export des données personnelles renvoie [] pour un e-mail vide", () => {
     const ev = seed();
-    svc.walkInCheckin(ev.id, walk({ fullName: "Sans Mail Un" }));
+    insertWalkInNoEmail(ev.id, "Sans Mail Un");
     assert.deepEqual(svc.exportPersonalData(""), []);
     assert.deepEqual(svc.exportPersonalData("   "), []);
   });
