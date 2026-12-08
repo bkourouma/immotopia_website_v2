@@ -25,7 +25,7 @@ Secrets lus côté serveur seulement. Sans les deux variables d'administration, 
 
 ## Premier événement
 
-Idempotent (clé : slug `matinales-immobilier-digital-2026`), créé en **brouillon**, lieu **provisoire**, 30 places.
+Idempotent (clé : slug `matinales-immobilier-digital-2026`), créé en **brouillon**, lieu **provisoire**, 40 places.
 
 ```bash
 npm run events:seed                     # insère s'il manque, ne modifie rien sinon

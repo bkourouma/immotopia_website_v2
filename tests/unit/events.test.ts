@@ -51,9 +51,9 @@ describe("initialisation du premier événement", () => {
     assert.equal(svc.listAllEvents().length, 1);
   });
 
-  it("enregistre les valeurs attendues (30 places, 10 inscrits directs, 10 décembre 2026, lieu provisoire, brouillon)", () => {
+  it("enregistre les valeurs attendues (40 places, 10 inscrits directs, 10 décembre 2026, lieu provisoire, brouillon)", () => {
     const e = svc.upsertEventBySlug(matinales).event;
-    assert.equal(e.capacity, 30);
+    assert.equal(e.capacity, 40);
     assert.equal(e.directSeats, 10);
     assert.equal(e.venueStatus, "provisional");
     assert.equal(e.publicationStatus, "draft");
@@ -115,27 +115,27 @@ describe("inscription, capacité et doublons", () => {
     assert.equal(svc.registerForEvent(slug, base).ok, true);
   });
 
-  it("respecte la limite de 30 places puis bascule en liste d'attente", () => {
+  it("respecte la limite de 40 places puis bascule en liste d'attente", () => {
     const ev = seed();
     const slug = ev.slug;
-    for (let i = 1; i <= 30; i++) assert.equal(svc.registerForEvent(slug, reg(i)).registration.status, "confirmed");
-    const w = svc.registerForEvent(slug, reg(31));
+    for (let i = 1; i <= 40; i++) assert.equal(svc.registerForEvent(slug, reg(i)).registration.status, "confirmed");
+    const w = svc.registerForEvent(slug, reg(41));
     assert.equal(w.registration.status, "waitlist");
     const s = svc.getStats(ev.id);
-    assert.equal(s.confirmedSeats, 30);
+    assert.equal(s.confirmedSeats, 40);
     assert.equal(s.remaining, 0);
     assert.equal(s.waitlistRegistrations, 1);
   });
 
-  it("déduit les inscrits directs (30 - x - 10 = 16/30) et bascule en liste d'attente à 30 au total", () => {
+  it("déduit les inscrits directs (40 - x - 10 = 26/40) et bascule en liste d'attente à 30 inscrits", () => {
     const ev = seed({ directSeats: 10 });
     for (let i = 1; i <= 4; i++) assert.equal(svc.registerForEvent(ev.slug, reg(i)).registration.status, "confirmed");
     const s4 = svc.getStats(ev.id);
     assert.equal(s4.confirmedSeats, 4);
     assert.equal(s4.directSeats, 10);
-    assert.equal(s4.remaining, 16);
-    for (let i = 5; i <= 20; i++) assert.equal(svc.registerForEvent(ev.slug, reg(i)).registration.status, "confirmed");
-    assert.equal(svc.registerForEvent(ev.slug, reg(21)).registration.status, "waitlist");
+    assert.equal(s4.remaining, 26);
+    for (let i = 5; i <= 30; i++) assert.equal(svc.registerForEvent(ev.slug, reg(i)).registration.status, "confirmed");
+    assert.equal(svc.registerForEvent(ev.slug, reg(31)).registration.status, "waitlist");
     assert.equal(svc.getStats(ev.id).remaining, 0);
   });
 
