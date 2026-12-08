@@ -663,8 +663,8 @@ function WalkinForm({
         <Field id="phone" label="Téléphone *" error={errors.phone}>
           <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={30} placeholder="+225 …" value={values.phone} onChange={set("phone")} className={inputCls} {...a11y("phone")} />
         </Field>
-        <Field id="email" label="E-mail (facultatif)" hint="Pour recevoir les informations de l'événement." error={errors.email}>
-          <input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={values.email} onChange={set("email")} className={inputCls} {...a11y("email")} />
+        <Field id="email" label="E-mail *" hint="Pour recevoir les informations de l'événement." error={errors.email}>
+          <input id="email" name="email" type="email" inputMode="email" autoComplete="email" required maxLength={160} value={values.email} onChange={set("email")} className={inputCls} {...a11y("email")} />
         </Field>
 
         {/* Champ piège : invisible pour les personnes, rempli par les robots */}

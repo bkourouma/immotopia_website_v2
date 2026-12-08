@@ -56,7 +56,7 @@ export function validateWalkin(v: WalkinValues): Partial<Record<WalkinField, str
   const digits = v.phone.replace(/\D/g, "");
   if (digits.length < 8 || digits.length > 15) errors.phone = "Indiquez un numéro valide (ex. +225 01 02 03 04 05).";
   const email = v.email.trim();
-  if (email && !EMAIL.test(email)) errors.email = "Cette adresse e-mail semble incorrecte. Corrigez-la ou laissez le champ vide.";
+  if (!EMAIL.test(email)) errors.email = "Indiquez une adresse e-mail valide.";
   if (!v.consent) errors.consentProcessing = "Cochez cette case pour valider votre présence.";
   return errors;
 }

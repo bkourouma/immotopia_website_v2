@@ -56,13 +56,15 @@ describe("queryLongEnough", () => {
 });
 
 describe("validateWalkin", () => {
-  const ok = { fullName: "Awa Koné", company: "Immo Plus", jobTitle: "Gérante", phone: "+225 01 02 03 04 05", email: "", consent: true };
-  it("accepte un formulaire valide, e-mail facultatif", () => assert.deepEqual(m.validateWalkin(ok), {}));
+  const ok = { fullName: "Awa Koné", company: "Immo Plus", jobTitle: "Gérante", phone: "+225 01 02 03 04 05", email: "awa@exemple.ci", consent: true };
+  it("accepte un formulaire valide", () => assert.deepEqual(m.validateWalkin(ok), {}));
   it("signale chaque champ obligatoire", () => {
     const e = m.validateWalkin({ fullName: "Awa", company: "", jobTitle: "", phone: "12", email: "", consent: false });
-    assert.deepEqual(Object.keys(e).sort(), ["company", "consentProcessing", "fullName", "jobTitle", "phone"]);
+    assert.deepEqual(Object.keys(e).sort(), ["company", "consentProcessing", "email", "fullName", "jobTitle", "phone"]);
   });
-  it("e-mail invalide signalé seulement s'il est renseigné", () => {
+  it("e-mail obligatoire et valide", () => {
+    assert.ok(m.validateWalkin({ ...ok, email: "" }).email);
+    assert.ok(m.validateWalkin({ ...ok, email: "   " }).email);
     assert.ok(m.validateWalkin({ ...ok, email: "pas-un-mail" }).email);
     assert.equal(m.validateWalkin({ ...ok, email: "awa@exemple.ci" }).email, undefined);
   });

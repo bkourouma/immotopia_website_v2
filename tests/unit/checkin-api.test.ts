@@ -29,6 +29,7 @@ const walk = (extra: Record<string, unknown> = {}) => ({
   fullName: "Kofi Mensah",
   company: "Agence Cocody",
   jobTitle: "Gérant",
+  email: "kofi.mensah@example.ci",
   phone: "+225 07 08 09 10 11",
   consentProcessing: true,
   ...extra,
@@ -192,7 +193,7 @@ describe("checkin", () => {
 });
 
 describe("walkin", () => {
-  it("accepte sans e-mail, puis rapproche un inscrit existant par e-mail", async () => {
+  it("accepte avec e-mail, puis rapproche un inscrit existant par e-mail", async () => {
     const r = await call(ok(walk()));
     assert.equal(r.status, 200);
     assert.equal(r.json.matched, false);
@@ -210,6 +211,15 @@ describe("walkin", () => {
       assert.ok(!x.text.includes(key));
       assert.ok(!x.text.includes("@example.ci"));
     }
+  });
+
+  it("refuse un e-mail absent ou invalide avec fields.email, sans rien enregistrer", async () => {
+    for (const email of [undefined, "", "pas-un-mail"]) {
+      const r = await call(ok(walk({ email })));
+      assert.equal(r.status, 400);
+      assert.ok(r.json.fields.email);
+    }
+    assert.equal(count(), 0);
   });
 
   it("refuse les champs invalides et l'absence de consentement avec fields", async () => {

@@ -56,7 +56,7 @@ export function validateRegistration(body: unknown): { ok: true; data: Registrat
 export type WalkInFields = { fullName: string; company: string; jobTitle: string; phone: string; email: string };
 export type WalkInFieldErrors = Partial<Record<keyof WalkInFields, string>>;
 
-/** Inscription sur place : nom, entreprise, fonction et téléphone requis ; e-mail facultatif mais valide s'il est fourni. */
+/** Inscription sur place : nom, entreprise, fonction, téléphone et e-mail valide requis. */
 export function validateWalkIn(body: unknown): { ok: true; data: WalkInFields } | { ok: false; errors: WalkInFieldErrors } {
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const errors: WalkInFieldErrors = {};
@@ -71,7 +71,7 @@ export function validateWalkIn(body: unknown): { ok: true; data: WalkInFields } 
   if (jobTitle.length < 2) errors.jobTitle = "Indiquez votre fonction.";
   const digits = phone.replace(/\D/g, "");
   if (!PHONE_CHARS.test(phone) || digits.length < 8 || digits.length > 15) errors.phone = "Indiquez un numéro valide (ex. +225 01 02 03 04 05).";
-  if (email !== "" && !EMAIL_RE.test(email)) errors.email = "Cette adresse e-mail n'est pas valide (vous pouvez la laisser vide).";
+  if (!EMAIL_RE.test(email)) errors.email = "Indiquez une adresse e-mail valide.";
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
   return { ok: true, data: { fullName, company, jobTitle, phone, email } };
