@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach, after, mock } from "node:test";
 
-// Horloge figée avant l'événement (10 décembre 2026) : les inscriptions se ferment à sa fin.
-mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-01T09:00:00Z") });
-
 process.env.EVENTS_DB_PATH = ":memory:";
 process.env.EVENTS_ADMIN_PASSWORD = "mot-de-passe-de-test-long";
 process.env.EVENTS_ADMIN_SECRET = "secret-de-test-assez-long-pour-hmac";
@@ -37,6 +34,10 @@ function seed(overrides: Record<string, unknown> = {}) {
   const { event } = svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true);
   return event;
 }
+
+// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
+after(() => mock.timers.reset());
 
 beforeEach(() => {
   dbm.closeDb();
