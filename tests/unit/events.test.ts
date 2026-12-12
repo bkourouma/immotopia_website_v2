@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { describe, it, beforeEach, after } from "node:test";
+import { describe, it, beforeEach, after, mock } from "node:test";
+
+// Horloge figée avant la fin de l'événement amorcé (10/12/2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-20T10:00:00Z") });
 
 process.env.EVENTS_DB_PATH = ":memory:";
 process.env.EVENTS_ADMIN_PASSWORD = "mot-de-passe-de-test-long";

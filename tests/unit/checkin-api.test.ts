@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach, mock } from "node:test";
+
+// Horloge figée avant la fin de l'événement amorcé (10/12/2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-20T10:00:00Z") });
 
 process.env.EVENTS_DB_PATH = ":memory:";
 
