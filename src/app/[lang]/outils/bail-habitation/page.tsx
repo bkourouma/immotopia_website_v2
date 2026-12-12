@@ -74,11 +74,15 @@ export default async function Page() {
             Un contrat écrit reste le meilleur moyen de prouver le loyer, la durée, la caution et l&apos;avance convenus. Joignez-y un{" "}
             <Link href={localizeHref(locale, "/outils/etat-des-lieux")}>état des lieux</Link> d&apos;entrée, puis de sortie.
           </p>
-          <h2>Les points clés d&apos;un bail d&apos;habitation en Côte d&apos;Ivoire</h2>
+          <h2>Modèle de contrat de bail ivoirien : les points clés</h2>
           <p>
             Le bail d&apos;habitation est encadré par la loi n° 2019-576 du 26 juin 2019 instituant le Code de la construction et de
             l&apos;habitat. Un bon contrat précise au minimum la désignation du logement, la durée, le loyer et son échéance, la caution et
-            l&apos;avance, ainsi que les obligations de chaque partie.
+            l&apos;avance, ainsi que les obligations de chaque partie. Pour aller plus loin, lisez notre{" "}
+            <Link href={localizeHref(locale, "/blog/guide-contrat-de-bail-habitation-loi-ivoirienne")}>
+              guide du contrat de bail d&apos;habitation et de la loi ivoirienne
+            </Link>
+            .
           </p>
           <ul>
             <li>La caution et l&apos;avance sont chacune plafonnées à deux mois de loyer.</li>
@@ -141,11 +145,15 @@ export default async function Page() {
             A written contract remains the best way to prove the agreed rent, term, deposit and advance rent. Attach a check-in, then
             check-out, <Link href={localizeHref(locale, "/outils/etat-des-lieux")}>inventory</Link>.
           </p>
-          <h2>Key points of a residential lease in Côte d&apos;Ivoire</h2>
+          <h2>Ivorian lease agreement template: key points</h2>
           <p>
             Residential leases are governed by Law No. 2019-576 of 26 June 2019 establishing the Construction and Housing Code. A sound
             agreement sets out at least a description of the property, the term, the rent and its due date, the deposit and advance rent,
-            and each party&apos;s obligations.
+            and each party&apos;s obligations. To go further, read our{" "}
+            <Link href={localizeHref(locale, "/blog/guide-contrat-de-bail-habitation-loi-ivoirienne")}>
+              guide to residential lease agreements and Ivorian law
+            </Link>
+            .
           </p>
           <ul>
             <li>The security deposit and the advance rent are each capped at two months&apos; rent.</li>
