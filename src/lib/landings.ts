@@ -1129,7 +1129,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "logiciel-promoteur-immobilier-cote-divoire",
-    metaTitle: "Logiciel promoteur immobilier : chantier et lots | ImmoTopia",
+    metaTitle: "Logiciel promoteur immobilier en Côte d'Ivoire | ImmoTopia",
     metaDescription: `Logiciel promoteur immobilier : chantiers, lots et coût de revient, budget, avancement, stock, tâcherons et CRM. Pack Promoteur dès ${fcfa(promoteur.monthly)} HT/mois.`,
     eyebrow: "Promotion immobilière",
     h1: "Logiciel promoteur immobilier en Côte d'Ivoire : du chantier aux lots",
