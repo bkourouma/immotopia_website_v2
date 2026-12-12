@@ -174,9 +174,9 @@ export const landings: Landing[] = [
   },
   {
     slug: "logiciel-immobilier-cote-divoire",
-    metaTitle: "Logiciel immobilier en Côte d'Ivoire, gestion complète | ImmoTopia",
+    metaTitle: "Logiciel immobilier Côte d'Ivoire : gestion complète | ImmoTopia",
     metaDescription:
-      "Logiciel immobilier en ligne pour les professionnels en Côte d'Ivoire : CRM, gestion locative, syndic, portails clients, maintenance, WhatsApp. Prix en FCFA.",
+      "Logiciel immobilier en Côte d'Ivoire pour agences, syndics et promoteurs : CRM, gestion locative, syndic, portails clients, WhatsApp. Prix en FCFA.",
     eyebrow: "ERP immobilier",
     h1: "Logiciel immobilier en Côte d'Ivoire : un ERP de gestion complet",
     intro:
