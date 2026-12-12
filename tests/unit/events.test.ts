@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it, beforeEach, after } from "node:test";
+import { describe, it, beforeEach, after, mock } from "node:test";
 
 process.env.EVENTS_DB_PATH = ":memory:";
 process.env.EVENTS_ADMIN_PASSWORD = "mot-de-passe-de-test-long";
@@ -34,6 +34,10 @@ function seed(overrides: Record<string, unknown> = {}) {
   const { event } = svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true);
   return event;
 }
+
+// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
+after(() => mock.timers.reset());
 
 beforeEach(() => {
   dbm.closeDb();

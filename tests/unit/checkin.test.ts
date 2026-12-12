@@ -4,7 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach, after, mock } from "node:test";
 
 process.env.EVENTS_DB_PATH = ":memory:";
 
@@ -57,6 +57,10 @@ function insertWalkInNoEmail(eventId: string, fullName: string) {
   ).run(id, reference, eventId, fullName, "Agence Cocody", "Gérant", "", "+225 07 08 09 10 11", "Autre", ts, "agence cocody", randomBytes(18).toString("base64url"), ts, ts);
   return id;
 }
+
+// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
+after(() => mock.timers.reset());
 
 beforeEach(() => {
   dbm.closeDb();
