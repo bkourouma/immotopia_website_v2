@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach, mock } from "node:test";
+
+// Horloge figée avant l'événement (10 décembre 2026) : les inscriptions se ferment à sa fin.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-01T09:00:00Z") });
 
 process.env.EVENTS_DB_PATH = ":memory:";
 

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { describe, it, beforeEach, after } from "node:test";
+import { describe, it, beforeEach, after, mock } from "node:test";
+
+// Horloge figée avant l'événement (10 décembre 2026) : les inscriptions se ferment à sa fin.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-01T09:00:00Z") });
 
 process.env.EVENTS_DB_PATH = ":memory:";
 process.env.EVENTS_ADMIN_PASSWORD = "mot-de-passe-de-test-long";
