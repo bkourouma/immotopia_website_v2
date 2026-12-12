@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, it, beforeEach, mock } from "node:test";
-
-// Horloge figée avant la fin de l'événement amorcé (10/12/2026) : les tests ne dépendent pas de la date du jour.
-mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-20T10:00:00Z") });
+import { describe, it, beforeEach, after, mock } from "node:test";
 
 process.env.EVENTS_DB_PATH = ":memory:";
 
@@ -59,6 +56,10 @@ async function call(payload: unknown, opts: { ip?: string; origin?: string; raw?
 }
 
 let key = "";
+// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
+after(() => mock.timers.reset());
+
 beforeEach(() => {
   dbm.closeDb();
   rl.resetRateLimits();
