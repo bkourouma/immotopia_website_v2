@@ -22,7 +22,8 @@ describe("dates du plan de site", () => {
     for (const path of datedPaths) {
       const d = pageUpdated(path);
       assert.ok(d && !Number.isNaN(d.getTime()), `date invalide pour ${path}`);
-      assert.ok(d.getTime() <= Date.parse("2026-12-18T23:59:59Z"), `date future pour ${path}`);
+      // Borne = l'horloge réelle (et non une date figée) : sinon le test casserait à la première vraie mise à jour d'une page.
+      assert.ok(d.getTime() <= Date.now(), `date future pour ${path}`);
     }
   });
 
