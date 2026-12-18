@@ -32,6 +32,17 @@ export const legal = {
   taxId: "1438224 S", // numéro de compte contribuable (CC)
   publicationDirector: "Baba KOUROUMA",
   publisherSite: "https://allianceconsultants.net",
+  // Même identité que sur allianceconsultants.net (site-settings et mentions légales) : un robot doit comprendre que l'éditeur
+  // d'ImmoTopia est la société qui publie ce site, connue sous deux noms. Ne changer ces valeurs qu'avec celles du site Alliance.
+  publisherLegalName: "Alliance Computer Consultants", // raison sociale ; « Alliance Consultants » est le nom d'usage
+  publisherFoundingYear: "2003",
+  publisherEntityId: "https://allianceconsultants.net#organization",
+  publisherProfiles: [
+    "https://www.linkedin.com/company/alliance-consultants-rci/",
+    "https://www.facebook.com/ACC225",
+    "https://www.youtube.com/@Envol_IA",
+    "https://x.com/acc_225",
+  ],
   host: "Hostinger International Ltd.",
   hostAddress: "61 Lordou Vironos Street, 6023 Larnaca, Chypre",
   hostSite: "https://www.hostinger.com",

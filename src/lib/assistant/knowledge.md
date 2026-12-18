@@ -515,7 +515,7 @@ La liste de tous les outils est sur https://immotopia.cloud/outils. Ces outils s
 
 - DocuPro Suite : gestion électronique des documents (GED) pour organiser, indexer et retrouver les archives.
 - MedicPro : gestion réglementaire pharmaceutique (autorisations de mise sur le marché, visas, produits, grossistes, stocks, ventes).
-- CliniquePro : gestion de clinique ophtalmologique (patients, rendez-vous, consultations, examens, assurances, facturation).
+- CliniquePro : logiciel de gestion pour cliniques, centres de santé privés et cabinets médicaux, toutes spécialités (patients, rendez-vous, consultations, examens, assurances, facturation).
 - ImmoTopia : gestion immobilière.
 - Immo-Annonces.fr (aussi appelé Annonces Web) : portail d'annonces immobilières pour la Côte d'Ivoire, conçu d'abord pour le mobile (publication, recherche géolocalisée, mise en relation). Son site le présente comme plus adapté qu'ImmoTopia si le besoin principal est la diffusion grand public d'annonces.
 - École Digitale : plateforme de gestion scolaire (administration académique, enseignants, étudiants, parents, emplois du temps, paiements de scolarité).

@@ -47,8 +47,13 @@ export async function OrganizationJsonLd() {
             logo: `${SITE_URL}/apple-icon.png`,
             parentOrganization: {
               "@type": "Organization",
+              "@id": legal.publisherEntityId,
               name: legal.publisher,
+              legalName: legal.publisherLegalName,
+              alternateName: legal.publisherLegalName,
               url: legal.publisherSite,
+              foundingDate: legal.publisherFoundingYear,
+              sameAs: legal.publisherProfiles,
               identifier: [
                 { "@type": "PropertyValue", propertyID: "RCCM", value: legal.rccm },
                 { "@type": "PropertyValue", propertyID: "Compte contribuable", value: legal.taxId },

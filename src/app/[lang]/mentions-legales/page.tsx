@@ -23,11 +23,11 @@ export default async function MentionsLegalesPage() {
 
 function MentionsLegalesFr() {
   return (
-    <LegalPage title="Mentions légales" updated="23 septembre 2026">
+    <LegalPage title="Mentions légales" updated="18 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
-        Le site <strong>{SITE_URL.replace("https://", "")}</strong> est édité par <strong>{legal.publisher}</strong>,{" "}
-        {contact.city}.
+        Le site <strong>{SITE_URL.replace("https://", "")}</strong> est édité par <strong>{legal.publisher}</strong> (raison sociale : {legal.publisherLegalName}), éditeur de logiciels depuis{" "}
+        {legal.publisherFoundingYear}, {contact.city}.
       </p>
       <ul>
         <li>RCCM : {legal.rccm}</li>
@@ -80,11 +80,11 @@ function MentionsLegalesFr() {
 
 function LegalNoticeEn() {
   return (
-    <LegalPage title="Legal notice" updated="September 23, 2026">
+    <LegalPage title="Legal notice" updated="December 18, 2026">
       <h2>Website publisher</h2>
       <p>
-        The website <strong>{SITE_URL.replace("https://", "")}</strong> is published by <strong>{legal.publisher}</strong>,{" "}
-        {contact.city}.
+        The website <strong>{SITE_URL.replace("https://", "")}</strong> is published by <strong>{legal.publisher}</strong> (registered name: {legal.publisherLegalName}), a software publisher since{" "}
+        {legal.publisherFoundingYear}, {contact.city}.
       </p>
       <ul>
         <li>Trade and Personal Property Credit Register (RCCM): {legal.rccm}</li>
