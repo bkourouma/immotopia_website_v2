@@ -98,13 +98,13 @@ export default async function ContactPage() {
           </p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-900/65 sm:text-sm">
             <li>
-              <a href="https://cliniquepro-web.allianceconsultants.net/" className="font-semibold text-ink-900 underline underline-offset-2">
+              <a href="https://cliniquepro.cloud/" className="font-semibold text-ink-900 underline underline-offset-2">
                 CliniquePro
               </a>
               {t(", logiciel de gestion pour cliniques et cabinets médicaux", ", management software for clinics and medical practices")}
             </li>
             <li>
-              <a href="https://ecoledigitale.allianceconsultants.net/" className="font-semibold text-ink-900 underline underline-offset-2">
+              <a href="https://ecoledigitale.cloud/" className="font-semibold text-ink-900 underline underline-offset-2">
                 EcoleDigitale
               </a>
               {t(", logiciel de gestion scolaire", ", school management software")}
