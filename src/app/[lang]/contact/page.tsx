@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   return {
-    title: t("Contact et démonstration | ImmoTopia", "Contact and demo | ImmoTopia"),
+    title: t("Contact et démonstration | ImmoTopia", "Contact and demo request | ImmoTopia"),
     description: t(
       "Réservez une démonstration d'ImmoTopia ou contactez-nous par téléphone, WhatsApp ou e-mail. Équipe basée à Abidjan, Côte d'Ivoire.",
       "Book an ImmoTopia demo or contact us by phone, WhatsApp or e-mail. Team based in Abidjan, Côte d'Ivoire.",

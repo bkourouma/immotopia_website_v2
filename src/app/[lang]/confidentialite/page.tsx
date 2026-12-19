@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/confidenti
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   return {
-    title: t("Politique de confidentialité | ImmoTopia", "Privacy policy | ImmoTopia"),
+    title: t("Politique de confidentialité | ImmoTopia", "Privacy policy and personal data | ImmoTopia"),
     description: t(
       "Quelles données ImmoTopia collecte, pourquoi, combien de temps, et comment exercer vos droits.",
       "What data ImmoTopia collects, why, for how long, and how to exercise your rights.",

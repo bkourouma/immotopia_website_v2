@@ -174,7 +174,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "logiciel-immobilier-cote-divoire",
-    metaTitle: "Logiciel immobilier en Côte d'Ivoire, gestion complète | ImmoTopia",
+    metaTitle: "Logiciel immobilier en Côte d'Ivoire : gestion complète",
     metaDescription:
       "Logiciel immobilier en ligne pour les professionnels en Côte d'Ivoire : CRM, gestion locative, syndic, portails clients, maintenance, WhatsApp. Prix en FCFA.",
     eyebrow: "ERP immobilier",
@@ -275,7 +275,7 @@ export const landings: Landing[] = [
     metaDescription:
       "Gérez votre stock de biens et vos annonces : fiches par type de bien, statuts, médias, score de qualité, API d'annonces et diffusion WhatsApp.",
     eyebrow: "Biens et annonces",
-    h1: "Logiciel d'annonces immobilières en Côte d'Ivoire : stock et prospects",
+    h1: "Logiciel d'annonces immobilières en Côte d'Ivoire",
     intro:
       "Un stock de biens à jour, des annonces complètes et des demandes qui arrivent directement dans votre CRM : ImmoTopia relie vos biens, vos annonces et votre suivi commercial.",
     sections: [
@@ -379,9 +379,9 @@ export const landings: Landing[] = [
   },
   {
     slug: "meilleur-logiciel-immobilier-cote-divoire",
-    metaTitle: "Meilleur logiciel immobilier en Côte d'Ivoire : comparatif 2026",
+    metaTitle: "Meilleur logiciel immobilier en Côte d'Ivoire (2026)",
     metaDescription:
-      "Quel est le meilleur logiciel immobilier en Côte d'Ivoire ? 6 critères et une checklist : métiers, Mobile Money, WhatsApp, portails, prix en FCFA, mise en route.",
+      "Quel est le meilleur logiciel immobilier en Côte d'Ivoire ? 6 critères et une checklist : métiers, Mobile Money, WhatsApp, portails, prix, mise en route.",
     eyebrow: "Guide de choix",
     h1: "Meilleur logiciel immobilier en Côte d'Ivoire : comment choisir ?",
     intro:
@@ -617,7 +617,7 @@ export const landings: Landing[] = [
   {
     slug: "crm-promoteur-immobilier-cote-divoire",
     metaTitle: "CRM promoteur immobilier en Côte d'Ivoire | Lots et chantier",
-    metaDescription: `CRM pour promoteur immobilier en Côte d'Ivoire : prospects, visites, relances, lots, coût de revient et chantier réunis. Pack Promoteur dès ${fcfa(promoteur.monthly)} HT/mois.`,
+    metaDescription: `CRM pour promoteur immobilier en Côte d'Ivoire : prospects, visites, relances, lots, coût de revient et chantier. Pack Promoteur dès ${fcfa(promoteur.monthly)} HT/mois.`,
     eyebrow: "CRM promoteur",
     h1: "CRM pour promoteur immobilier en Côte d'Ivoire",
     intro:
@@ -723,7 +723,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "paiement-loyer-charges-mobile-money-cote-divoire",
-    metaTitle: "Paiement loyer Mobile Money en Côte d'Ivoire | Orange, MTN, Wave",
+    metaTitle: "Paiement du loyer par Mobile Money en Côte d'Ivoire",
     metaDescription:
       "Paiement du loyer par Mobile Money : suivez les loyers payés par Orange Money, MTN MoMo, Moov Money et Wave, de la déclaration du locataire à la validation.",
     eyebrow: "Mobile Money",
@@ -842,7 +842,7 @@ export const landings: Landing[] = [
     metaDescription:
       "Pilotez votre activité : impayés, encaissements face à l'objectif, occupation, trésorerie sur 12 mois, pipeline commercial et tickets dans ImmoTopia.",
     eyebrow: "Pilotage",
-    h1: "Tableaux de bord immobilier en Côte d'Ivoire : vos KPI d'un coup d'œil",
+    h1: "Tableaux de bord et KPI immobilier en Côte d'Ivoire",
     intro:
       "Le tableau de bord d'ImmoTopia est un poste de travail : les chiffres qui comptent en haut, et en dessous la liste de ce qu'il faut traiter aujourd'hui.",
     sections: [
@@ -958,7 +958,7 @@ export const landings: Landing[] = [
     metaDescription:
       "Excel suffit pour débuter, mais devient risqué pour suivre loyers, impayés et quittances. Comparez Excel et ImmoTopia : échéancier, relances, portails.",
     eyebrow: "Comparaison",
-    h1: "Gestion locative : Excel ou logiciel, que choisir en Côte d'Ivoire ?",
+    h1: "Gestion locative : Excel ou logiciel, que choisir ?",
     intro:
       "Avec cinq appartements, un tableur suffit. Avec cinquante, chaque mois devient une course aux paiements, aux relances et aux quittances. Voici à quel moment un logiciel devient rentable.",
     sections: [
@@ -1132,7 +1132,7 @@ export const landings: Landing[] = [
     metaTitle: "Logiciel promoteur immobilier en Côte d'Ivoire | ImmoTopia",
     metaDescription: `Logiciel promoteur immobilier : chantiers, lots et coût de revient, budget, avancement, stock, tâcherons et CRM. Pack Promoteur dès ${fcfa(promoteur.monthly)} HT/mois.`,
     eyebrow: "Promotion immobilière",
-    h1: "Logiciel promoteur immobilier en Côte d'Ivoire : du chantier aux lots",
+    h1: "Logiciel promoteur immobilier en Côte d'Ivoire : chantier et lots",
     intro:
       "Logiciel promoteur immobilier pour piloter chantier, lots et suivi commercial. Budget, dépenses en espèces, matériaux, tâcherons, avancement, coût de revient de chaque lot : le module Promoteur d'ImmoTopia suit un programme de la première dépense à la clôture du chantier. Il s'adresse aux promoteurs et aux groupes immobiliers ivoiriens qui construisent, et se relie au CRM pour le suivi commercial.",
     sections: [

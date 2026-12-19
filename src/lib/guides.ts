@@ -772,7 +772,7 @@ const fondsDeRoulement: Guide = {
   metaTitle: "Fonds de roulement en copropriété : définition, montant",
   metaDescription:
     "Fonds de roulement en copropriété : définition, différence avec le fonds de travaux, repères de calcul, comptabilisation et suivi dans un logiciel de syndic.",
-  h1: "Fonds de roulement en copropriété : définition, montant, comptabilisation",
+  h1: "Fonds de roulement en copropriété : définition et montant",
   eyebrow: "Guide syndic de copropriété",
   summary: "Définition, différence avec le fonds de réserve ou de travaux, repères de calcul, comptabilisation et suivi dans ImmoTopia.",
   intro:

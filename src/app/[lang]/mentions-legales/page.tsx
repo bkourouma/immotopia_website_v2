@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/mentions-l
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   return {
-    title: t("Mentions légales | ImmoTopia", "Legal notice | ImmoTopia"),
-    description: t("Éditeur, hébergeur et conditions d'utilisation du site ImmoTopia.", "Publisher, host and terms of use of the ImmoTopia website."),
+    title: t("Mentions légales du site ImmoTopia | Éditeur", "Legal notice of the ImmoTopia website | Publisher"),
+    description: t("Mentions légales du site ImmoTopia : éditeur, hébergeur, propriété intellectuelle et conditions d'utilisation du site.", "Legal notice of the ImmoTopia website: publisher, host, intellectual property and terms of use of the site."),
     alternates: alternates(lang, "/mentions-legales"),
   };
 }

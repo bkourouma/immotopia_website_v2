@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 const title = "Événements ImmoTopia : matinales et rencontres immobilier";
-const description = "Matinales, démonstrations et rencontres pour les syndics, agences et gestionnaires immobiliers d'Abidjan. Découvrez les prochains événements et inscrivez-vous en ligne.";
+const description = "Matinales, démonstrations et rencontres pour les syndics, agences et gestionnaires immobiliers d'Abidjan. Inscrivez-vous en ligne.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
