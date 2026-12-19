@@ -21,7 +21,7 @@ export function venueText(e: EventRecord) {
 /** Image de couverture : `unoptimized` pour les URL externes (aucun domaine à déclarer dans next.config). */
 export function CoverImage({ src, alt, priority = false, className = "" }: { src: string; alt: string; priority?: boolean; className?: string }) {
   if (!src) return <div className={`bg-ink-900 ${className}`} aria-hidden />;
-  return <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" priority={priority} unoptimized={src.startsWith("https://")} className={`object-cover ${className}`} />;
+  return <Image src={src} alt={alt} width={1200} height={675} sizes="(min-width: 1024px) 50vw, 100vw" priority={priority} unoptimized={src.startsWith("https://")} className={`absolute inset-0 size-full object-cover ${className}`} />;
 }
 
 export function EventCard({ event, phase }: { event: EventRecord; phase: EventPhase }) {

@@ -14,6 +14,13 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
+/** Coupe un texte à `max` caractères au dernier mot entier, avec une ellipse. */
+function clamp(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.\-–]+$/, "")}…`;
+}
+
 async function load(slug: string) {
   const event = getEventBySlug(slug);
   if (!event) return null;
@@ -30,8 +37,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/evenements
   if (!found) return { robots: { index: false, follow: false } };
   const { event, preview } = found;
   const url = `/evenements/${event.slug}`;
-  const title = `${event.title} — ${formatDateFr(event.startsAt, event.timezone)}`;
-  const description = `${event.tagline} ${event.venueCity}, ${formatTimeFr(event.startsAt, event.timezone)}–${formatTimeFr(event.endsAt, event.timezone)}. ${event.feeLabel}.`;
+  // Titre ≤ 60 caractères : la date complète (avec le jour de la semaine) si elle tient, sinon la date sans jour de la semaine
+  const fullTitle = `${event.title} — ${formatDateFr(event.startsAt, event.timezone)}`;
+  const title = fullTitle.length <= 60 ? fullTitle : `${event.title} — ${formatDateFr(event.startsAt, event.timezone).replace(/^\S+\s/, "")}`;
+  // Description ≤ 160 caractères : l'accroche seule si l'ensemble est trop long
+  const details = `${event.venueCity}, ${formatTimeFr(event.startsAt, event.timezone)}–${formatTimeFr(event.endsAt, event.timezone)}. ${event.feeLabel}.`;
+  const fullDescription = `${event.tagline} ${details}`;
+  const description = fullDescription.length <= 160 ? fullDescription : clamp(fullDescription, 160);
   const images = event.image ? [{ url: event.image.startsWith("/") ? `${SITE_URL}${event.image}` : event.image, alt: event.title }] : undefined;
   return {
     title: { absolute: title },

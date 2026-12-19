@@ -10,10 +10,6 @@ import { pageUpdated } from "@/lib/dates";
 import { releases } from "@/lib/releases";
 import { allFeatures, wikiDomains, wikiHref } from "@/lib/wiki";
 
-// Domaines du wiki laissés en ligne mais hors sitemap : documentation d'administration de la plateforme (réservée aux équipes
-// ImmoTopia), sans intérêt pour une recherche publique. Les pages restent indexables (pas de noindex), seulement non recommandées.
-const wikiDomainsOutOfSitemap = ["administration-plateforme"];
-
 // Lecture de la base d'événements : le sitemap est calculé à la demande (un événement publié apparaît sans redéploiement).
 export const dynamic = "force-dynamic";
 
@@ -59,10 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Wiki des fonctionnalités : en français seulement, sans date (aucune date fiable par page)
     ...[
       { path: "/wiki", priority: 0.8 },
-      ...wikiDomains.filter((d) => !wikiDomainsOutOfSitemap.includes(d.slug)).map((d) => ({ path: wikiHref(d.slug), priority: 0.7 })),
-      ...allFeatures
-        .filter(({ domain }) => !wikiDomainsOutOfSitemap.includes(domain.slug))
-        .map(({ domain, feature }) => ({ path: wikiHref(domain.slug, feature.slug), priority: 0.6 })),
+      ...wikiDomains.map((d) => ({ path: wikiHref(d.slug), priority: 0.7 })),
+      ...allFeatures.map(({ domain, feature }) => ({ path: wikiHref(domain.slug, feature.slug), priority: 0.6 })),
     ].map(({ path, priority }) => ({ url: url(path), changeFrequency: "monthly" as const, priority })),
     // Guides : en français seulement, datés de la dernière mise à jour réelle de chaque article
     {

@@ -226,8 +226,8 @@ const sources: ToolSource[] = [
       en: "Commercial lease template (OHADA)",
     },
     h1: {
-      fr: "Modèle de contrat de bail commercial / à usage professionnel OHADA (PDF) – Côte d'Ivoire",
-      en: "OHADA commercial / business lease agreement template (PDF) – Côte d'Ivoire",
+      fr: "Modèle de bail commercial OHADA (PDF) – Côte d'Ivoire",
+      en: "OHADA commercial lease template (PDF) – Côte d'Ivoire",
     },
     short: {
       fr: "Bail à usage professionnel fondé sur l'Acte uniforme OHADA.",
@@ -242,7 +242,7 @@ const sources: ToolSource[] = [
       en: "OHADA commercial lease template (PDF) – Côte d'Ivoire",
     },
     seoDescription: {
-      fr: "Modèle de contrat de bail commercial ou à usage professionnel OHADA, gratuit, en PDF, pour la Côte d'Ivoire : remplissez, téléchargez, faites valider par un avocat.",
+      fr: "Modèle de bail commercial ou à usage professionnel OHADA, gratuit, en PDF, pour la Côte d'Ivoire : remplissez, téléchargez, faites valider par un avocat.",
       en: "Free OHADA commercial lease agreement template (PDF) for Côte d'Ivoire: fill in, check the preview, download. Have a lawyer or notary review it.",
     },
     faq: [

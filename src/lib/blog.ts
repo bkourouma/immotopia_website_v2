@@ -367,7 +367,7 @@ const contratBailHabitation: BlogPost = {
     metaTitle: "Contrat de bail habitation et loi ivoirienne : le guide",
     metaDescription:
       "Conseils d'experts et méthodes éprouvées sur : contrat de bail habitation loi ivoirienne. Solutions concrètes et accompagnement par ImmoTopia.",
-    h1: "Guide pratique : comment optimiser votre contrat de bail habitation (loi ivoirienne)",
+    h1: "Contrat de bail habitation en Côte d'Ivoire : le guide pratique",
     category: "Gestion locative",
     summary: "Les erreurs fréquentes, une méthode en 4 étapes et les bénéfices d'un contrat de bail d'habitation bien tenu en Côte d'Ivoire.",
     intro:
@@ -445,7 +445,7 @@ const contratBailHabitation: BlogPost = {
     metaTitle: "Residential lease agreement in Côte d'Ivoire: a guide",
     metaDescription:
       "Practical advice on your residential lease agreement under Ivorian law: common pitfalls, a 4-step method and long-term benefits, with ImmoTopia.",
-    h1: "Practical guide: how to optimise your residential lease agreement (Ivorian law)",
+    h1: "Residential lease in Côte d'Ivoire: the practical guide",
     category: "Property management",
     summary: "Common pitfalls, a 4-step method and the benefits of a well-kept residential lease in Côte d'Ivoire.",
     intro:
@@ -532,7 +532,7 @@ const hausseLoyersAbidjan: BlogPost = {
     metaTitle: "Côte d'Ivoire : hausse des loyers à Abidjan, que faire ?",
     metaDescription:
       "Hausse des loyers à Abidjan : ce que dit Siriki Sangaré (CNPC-CI), ce que cela change pour bailleurs et agences, et 3 actions à engager dès maintenant.",
-    h1: "Côte d'Ivoire : hausse permanente des loyers à Abidjan, ce que cela change pour vous",
+    h1: "Hausse permanente des loyers à Abidjan : ce qui change pour vous",
     category: "Actualité",
     summary: "Siriki Sangaré (CNPC-CI) juge la hausse des loyers à Abidjan durable : les impacts pour les bailleurs et les agences, et trois actions à engager.",
     intro:
@@ -600,7 +600,7 @@ const hausseLoyersAbidjan: BlogPost = {
     metaTitle: "Côte d'Ivoire: rising rents in Abidjan, what to do?",
     metaDescription:
       "Rising rents in Abidjan: what Siriki Sangaré (CNPC-CI) said, what it means for landlords and agencies, and 3 actions to take now with ImmoTopia.",
-    h1: "Côte d'Ivoire: permanent rent increases in Abidjan, what it means for you",
+    h1: "Permanent rent increases in Abidjan: what it means for you",
     category: "News",
     summary: "Siriki Sangaré (CNPC-CI) says rent rises in Abidjan will last: the impact on landlords and agencies, and three actions to take.",
     intro:

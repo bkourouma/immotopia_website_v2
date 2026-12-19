@@ -119,6 +119,8 @@ export async function SoftwareJsonLd() {
             valueAddedTaxIncluded: false,
           },
           url: absolute(locale, "/tarifs"),
+          // Logiciel en ligne : l'offre est disponible à la souscription
+          availability: "https://schema.org/InStock",
         })),
       }}
     />

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/versions">
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   return {
-    title: t("Historique des versions | ImmoTopia", "Version history | ImmoTopia"),
+    title: t("Historique des versions | ImmoTopia", "Version history and release notes | ImmoTopia"),
     description: t(
       "Les nouveautés de l'application ImmoTopia, version par version : gestion locative, syndic, patrimoine, finance et assistant IA ImmoCopilot.",
       "What's new in the ImmoTopia app, release by release: property management, condominium, portfolio, finance and the ImmoCopilot AI assistant.",
