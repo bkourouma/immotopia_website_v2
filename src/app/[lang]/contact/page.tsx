@@ -9,7 +9,7 @@ import { SmartLink } from "@/components/smart-link";
 import { WhatsAppIcon } from "@/components/whatsapp-button";
 import { alternates, hasLocale, translator } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
-import { contact, whatsappLink } from "@/lib/site";
+import { contact, postalAddressLine, whatsappLink } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -49,7 +49,7 @@ export default async function ContactPage() {
             />
             <Channel href={contact.phoneHref} icon={<Phone className="size-6" />} color="#5B5BF7" title={contact.phone} text={t("Appelez-nous du lundi au vendredi", "Call us Monday to Friday")} />
             <Channel href={`mailto:${contact.email}`} icon={<Mail className="size-6" />} color="#FF8A3D" title={contact.email} text={t("Réponse sous 24 h ouvrées", "Reply within 24 business hours")} />
-            <Channel icon={<MapPin className="size-6" />} color="#2EE6A8" title={contact.city} text={t("Démonstrations en visio ou dans vos locaux", "Demos by video call or at your office")} />
+            <Channel icon={<MapPin className="size-6" />} color="#2EE6A8" title={postalAddressLine} text={t("Démonstrations en visio ou dans vos locaux", "Demos by video call or at your office")} />
           </div>
           <div className="overflow-hidden min-w-0 rounded-[28px] bg-ink-900 shadow-[0_30px_80px_-30px_rgba(20,23,41,0.5)]">
             <div className="border-b border-white/10 p-5 text-white sm:p-6">

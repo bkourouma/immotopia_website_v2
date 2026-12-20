@@ -26,6 +26,18 @@ export const contact = {
   city: "Abidjan, Côte d'Ivoire",
 };
 
+// Adresse postale d'ImmoTopia (boîte postale). Pas de code postal : il n'est pas connu, ne jamais en inventer un.
+export const postalAddress = {
+  streetAddress: "23 BP 880 Abidjan 23",
+  postOfficeBoxNumber: "23 BP 880",
+  addressLocality: "Abidjan",
+  addressCountry: "CI",
+};
+export const postalAddressLine = `${postalAddress.streetAddress}, Côte d'Ivoire`;
+
+// Profils officiels d'ImmoTopia (sameAs de l'entité ImmoTopia). Les profils d'Alliance ci-dessous restent ceux de l'éditeur.
+export const immotopiaProfiles = ["https://www.facebook.com/immotopia225/"];
+
 export const legal = {
   publisher: "Alliance Consultants",
   rccm: "CI-ABJ-2014-B-20956",
