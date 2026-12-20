@@ -1,7 +1,7 @@
 import { localizeHref, type Locale } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { getActivePacks } from "@/lib/pricing";
-import { contact, legal, SITE_URL } from "@/lib/site";
+import { contact, immotopiaProfiles, legal, postalAddress, SITE_URL } from "@/lib/site";
 
 // Données structurées schema.org : aident Google à comprendre qui édite le site et ce qui est vendu.
 
@@ -45,8 +45,8 @@ export async function OrganizationJsonLd() {
             description,
             url: SITE_URL,
             logo: `${SITE_URL}/apple-icon.png`,
-            // Profils déjà publiés par le site (données structurées de l'éditeur, src/lib/site.ts) : aucun profil propre à ImmoTopia n'est publié
-            sameAs: legal.publisherProfiles,
+            // Profil officiel d'ImmoTopia (src/lib/site.ts). Les profils d'Alliance ne figurent pas ici : ils vont à l'éditeur (parentOrganization).
+            sameAs: immotopiaProfiles,
             parentOrganization: {
               "@type": "Organization",
               "@id": legal.publisherEntityId,
@@ -69,7 +69,7 @@ export async function OrganizationJsonLd() {
               areaServed: "CI",
               availableLanguage: ["French", "English"],
             },
-            address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
+            address: { "@type": "PostalAddress", ...postalAddress },
           },
           {
             "@type": "WebSite",

@@ -4,7 +4,7 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { ManageCookiesButton } from "./consent/manage-cookies-button";
 import { footerColumns } from "@/lib/content";
-import { contact, legal, whatsappLink } from "@/lib/site";
+import { contact, legal, postalAddressLine, whatsappLink } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 import { useI18n } from "./locale-provider";
 import { useDemo } from "./providers";
@@ -94,7 +94,7 @@ export function FinalCta() {
               <Mail className="size-4 shrink-0" /> {contact.email}
             </a>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4" /> {contact.city}
+              <MapPin className="size-4" /> {postalAddressLine}
             </span>
           </FooterCol>
         </div>
