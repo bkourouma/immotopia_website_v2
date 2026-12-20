@@ -20,7 +20,7 @@ for (const value of [undefined, "", "unknown", "a".repeat(7), "A".repeat(40), `$
     const shaHeaders = (rules: { headers: { key: string; value?: string }[] }[]) =>
       rules.flatMap((r) => r.headers).filter((h) => h.key === "x-commit-sha");
     assert.deepEqual(shaHeaders(headers), value === sha ? [{ key: "x-commit-sha", value: sha }] : []);
-    assert.ok(headers.some((r) => r.headers.some((h) => h.key === "Content-Security-Policy-Report-Only")));
+    assert.ok(headers.some((r: { headers: { key: string }[] }) => r.headers.some((h: { key: string }) => h.key === "Content-Security-Policy-Report-Only")));
     // Une modification runtime ne remplace pas la valeur capturée par le build.
     process.env.GIT_COMMIT_SHA = "b".repeat(40);
     assert.deepEqual(shaHeaders(await config.headers()), shaHeaders(headers));
