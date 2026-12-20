@@ -16,12 +16,14 @@ for (const value of [undefined, "", "unknown", "a".repeat(7), "A".repeat(40), `$
     else process.env.GIT_COMMIT_SHA = value;
     const config = (await import(new URL(`../../next.config.ts?sha=${encodeURIComponent(String(value))}`, import.meta.url).href)).default;
     const headers = await config.headers();
-    assert.deepEqual(headers, value === sha
-      ? [{ source: "/:path*", headers: [{ key: "x-commit-sha", value: sha }] }]
-      : []);
+    // Seul l'en-tête x-commit-sha est vérifié ici ; la CSP (Report-Only) est une règle distincte, toujours présente.
+    const shaHeaders = (rules: { headers: { key: string; value?: string }[] }[]) =>
+      rules.flatMap((r) => r.headers).filter((h) => h.key === "x-commit-sha");
+    assert.deepEqual(shaHeaders(headers), value === sha ? [{ key: "x-commit-sha", value: sha }] : []);
+    assert.ok(headers.some((r: { headers: { key: string }[] }) => r.headers.some((h: { key: string }) => h.key === "Content-Security-Policy-Report-Only")));
     // Une modification runtime ne remplace pas la valeur capturée par le build.
     process.env.GIT_COMMIT_SHA = "b".repeat(40);
-    assert.deepEqual(await config.headers(), headers);
+    assert.deepEqual(shaHeaders(await config.headers()), shaHeaders(headers));
     assert.equal(config.poweredByHeader, false);
     assert.equal(config.output, "standalone");
     assert.ok((await config.redirects()).length > 0);

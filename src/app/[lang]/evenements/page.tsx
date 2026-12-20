@@ -5,6 +5,7 @@ import { FinalCta } from "@/components/final-cta";
 import { JsonLd } from "@/components/json-ld";
 import { Navbar } from "@/components/navbar";
 import { PageHero } from "@/components/page-hero";
+import { SmartLink } from "@/components/smart-link";
 import { eventPhase, getStats, listPublicEvents } from "@/lib/events/service";
 import { SITE_URL } from "@/lib/site";
 
@@ -69,6 +70,16 @@ export default async function EvenementsPage({ params }: PageProps<"/[lang]/even
               </div>
             </>
           )}
+
+          <section className="mt-16 rounded-[22px] bg-white p-6 ring-1 ring-ink-900/[0.07] md:p-8">
+            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Une démonstration en dehors d&apos;une matinale ?</h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-900/65 sm:text-sm">
+              Une démonstration de 30 minutes, gratuite et sans engagement, en visio ou dans vos locaux, appliquée à votre activité.
+            </p>
+            <SmartLink href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
+              Réserver un créneau
+            </SmartLink>
+          </section>
         </div>
       </main>
       <FinalCta />
