@@ -5,6 +5,7 @@ import { BookingEmbed } from "@/components/booking-embed";
 import { FinalCta } from "@/components/final-cta";
 import { Navbar } from "@/components/navbar";
 import { PageHero } from "@/components/page-hero";
+import { SmartLink } from "@/components/smart-link";
 import { WhatsAppIcon } from "@/components/whatsapp-button";
 import { alternates, hasLocale, translator } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
@@ -108,6 +109,25 @@ export default async function ContactPage() {
                 EcoleDigitale
               </a>
               {t(", logiciel de gestion scolaire", ", school management software")}
+            </li>
+          </ul>
+        </section>
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-20">
+          <h2 className="font-display text-lg font-bold tracking-tight text-ink-900 md:text-xl">
+            {t("Avant de nous écrire", "Before you write to us")}
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-[15px] text-ink-900/65 sm:text-sm">
+            <li>
+              <SmartLink href="/tarifs" className="font-semibold text-ink-900 underline underline-offset-2">
+                {t("Tarifs", "Pricing")}
+              </SmartLink>
+              {t(" : les packs, les prix en FCFA et le premier mois offert, sans engagement.", " : the packs, prices in FCFA and the first month free, with no commitment.")}
+            </li>
+            <li>
+              <SmartLink href="/outils" className="font-semibold text-ink-900 underline underline-offset-2">
+                {t("Outils gratuits", "Free tools")}
+              </SmartLink>
+              {t(" : calculs et documents, faits dans le navigateur, sans inscription.", " : calculations and documents, run in your browser, no sign-up needed.")}
             </li>
           </ul>
         </section>

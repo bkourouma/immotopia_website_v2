@@ -96,6 +96,23 @@ export default async function BlogIndexPage() {
               );
             })}
           </div>
+          <p className="mt-8 text-[15px] text-ink-900/65 sm:text-sm">
+            {t(
+              `Articles publiés : ${posts.length}, chacun disponible en français et en anglais.`,
+              `Published articles: ${posts.length}, each available in French and English.`,
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold text-brand-600 sm:text-sm">
+            <SmartLink href="/outils" className="underline underline-offset-2 hover:text-ink-900">
+              {t("Outils gratuits", "Free tools")}
+            </SmartLink>
+            <SmartLink href="/tarifs" className="underline underline-offset-2 hover:text-ink-900">
+              {t("Tarifs et packs", "Pricing and packs")}
+            </SmartLink>
+            <SmartLink href="/contact" className="underline underline-offset-2 hover:text-ink-900">
+              {t("Demander une démonstration", "Request a demo")}
+            </SmartLink>
+          </div>
         </div>
       </main>
       <FinalCta />

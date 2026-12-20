@@ -20,6 +20,7 @@ import {
   profileLabel,
   statusMeta,
   wikiHref,
+  wikiLiensSortants,
   type WikiAction,
 } from "@/lib/wiki";
 
@@ -65,7 +66,10 @@ export default async function WikiFeaturePage({ params }: PageProps<"/[lang]/wik
     { label: domain.title, href: wikiHref(domain.slug) },
     { label: feature.title, href: url },
   ];
-  const related = (feature.related ?? []).map(featureByRef).filter((x) => x !== undefined);
+  // « À lire aussi » : liens propres à la fiche, plus ceux qui pointent vers elle depuis le maillage (maillage.ts)
+  const related = [...new Set([...(feature.related ?? []), ...wikiLiensSortants(`${domain.slug}/${feature.slug}`)])]
+    .map(featureByRef)
+    .filter((x) => x !== undefined);
   const { prev, next } = neighbours(domain.slug, feature.slug);
 
   const graph: object[] = [

@@ -45,6 +45,8 @@ export async function OrganizationJsonLd() {
             description,
             url: SITE_URL,
             logo: `${SITE_URL}/apple-icon.png`,
+            // Profils déjà publiés par le site (données structurées de l'éditeur, src/lib/site.ts) : aucun profil propre à ImmoTopia n'est publié
+            sameAs: legal.publisherProfiles,
             parentOrganization: {
               "@type": "Organization",
               "@id": legal.publisherEntityId,

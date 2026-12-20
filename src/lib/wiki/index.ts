@@ -9,6 +9,7 @@ import { communicationEtDocuments } from "./communication-et-documents";
 import { crmEtVentes } from "./crm-et-ventes";
 import { financeEtComptabilite } from "./finance-et-comptabilite";
 import { gestionLocative } from "./gestion-locative";
+import { liensEntrants } from "./maillage";
 import { maintenance } from "./maintenance";
 import { patrimoineMultiActifs } from "./patrimoine-multi-actifs";
 import { portailsClients } from "./portails-clients";
@@ -49,6 +50,12 @@ export function featureBySlug(domain: string, feature: string) {
 
 /** « domaine/fonctionnalite » → fonctionnalité et domaine. */
 export const featureByRef = (ref: string) => featureBySlug(...(ref.split("/") as [string, string]));
+
+/** Fiches que la fiche « domaine/fonctionnalite » doit citer dans « À lire aussi » (maillage entrant, table maillage.ts). */
+export const wikiLiensSortants = (ref: string) =>
+  Object.entries(liensEntrants)
+    .filter(([, sources]) => sources.includes(ref))
+    .map(([cible]) => cible);
 
 /** Ancre d'une action dans sa page : « Créer un bien » → « creer-un-bien ». */
 export const actionAnchor = (a: WikiAction) =>
@@ -157,3 +164,12 @@ for (const d of wikiDomains) {
   }
 }
 if (new Set(wikiDomains.map((d) => d.slug)).size !== wikiDomains.length) throw new Error("Wiki : domaine en double");
+
+// Table de maillage entrant : cibles et sources doivent exister, et une fiche ne se cite pas elle-même.
+for (const [cible, sources] of Object.entries(liensEntrants)) {
+  if (!featureByRef(cible)) throw new Error(`Wiki : cible de maillage « ${cible} » introuvable`);
+  for (const s of sources) {
+    if (s === cible) throw new Error(`Wiki : maillage « ${cible} » se cite elle-même`);
+    if (!featureByRef(s)) throw new Error(`Wiki : source de maillage « ${s} » introuvable (pour ${cible})`);
+  }
+}
