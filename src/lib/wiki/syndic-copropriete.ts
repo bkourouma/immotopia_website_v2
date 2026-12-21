@@ -3,11 +3,11 @@ import type { WikiDomain } from "./types";
 export const syndicCopropriete: WikiDomain = {
   slug: "syndic-copropriete",
   title: "Syndic de copropriété",
-  metaTitle: "Logiciel de syndic de copropriété en Côte d'Ivoire",
+  metaTitle: "Wiki du syndic de copropriété en Côte d'Ivoire : fonctions",
   summary:
-    "Logiciel de syndic en Côte d'Ivoire : lots et tantièmes, budget prévisionnel, appels de charges, impayés, assemblées générales et comptabilité de copropriété.",
+    "Fonctions du module Syndic en Côte d'Ivoire : lots et tantièmes, budget prévisionnel, appels de charges, impayés, assemblées générales et comptabilité de copropriété.",
   intro:
-    "Le module Syndic réunit tout ce qu'un cabinet de syndic gère au quotidien : la fiche de chaque copropriété, ses lots et leurs tantièmes, les copropriétaires et les occupants, les prestataires et les incidents. Côté finances, vous votez le budget prévisionnel, émettez les appels de charges, suivez les encaissements (y compris les paiements en ligne par mobile money), relancez les impayés et tenez la comptabilité de la copropriété en partie double. Les assemblées générales se préparent et se tiennent dans le logiciel : émargement et votes en direct, visio en option, jusqu'au procès-verbal. Il s'adresse aux cabinets de syndic et aux gestionnaires de copropriété en Côte d'Ivoire, et vos copropriétaires peuvent suivre leurs lots, rejoindre l'assemblée et payer leurs appels de charges en ligne depuis leur [portail copropriété](/wiki/portails-clients/portail-coproprietaire).",
+    "Le module Syndic réunit tout ce qu'un cabinet de syndic gère au quotidien : la fiche de chaque copropriété, ses lots et leurs tantièmes, les copropriétaires et les occupants, les prestataires et les incidents. Côté finances, vous votez le budget prévisionnel, émettez les appels de charges, suivez les encaissements (y compris les paiements en ligne par mobile money), relancez les impayés et tenez la comptabilité de la copropriété en partie double. Les assemblées générales se préparent et se tiennent dans le logiciel : émargement et votes en direct, visio en option, jusqu'au procès-verbal. Il s'adresse aux cabinets de syndic et aux gestionnaires de copropriété en Côte d'Ivoire, et vos copropriétaires peuvent suivre leurs lots, rejoindre l'assemblée et payer leurs appels de charges en ligne depuis leur [portail copropriété](/wiki/portails-clients/portail-coproprietaire). Présentation commerciale et tarifs : [logiciel syndic de copropriété en Côte d'Ivoire](/logiciel-syndic-copropriete-cote-divoire).",
   features: [
     {
       slug: "coproprietes",

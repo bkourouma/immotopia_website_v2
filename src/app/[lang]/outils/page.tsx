@@ -12,12 +12,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/outils">):
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   const title = t(
-    "Outils gratuits de gestion locative en Côte d'Ivoire",
-    "Free property management tools for Côte d'Ivoire",
+    "Outils gratuits : quittance, bail, rendement, Côte d'Ivoire",
+    "Free rent receipt, lease and yield tools for Côte d'Ivoire",
   );
   const description = t(
-    "Quittance de loyer, bail d'habitation, bail commercial OHADA, état des lieux, caution, rendement, commission, charges : outils gratuits, sans inscription.",
-    "Rent receipts, residential and OHADA commercial leases, inventories, deposits, yield, commission and condominium charges: free tools, no sign-up.",
+    "Outils gratuits de quittance, bail, état des lieux, caution, rendement, commission et charges de copropriété pour la Côte d'Ivoire, sans inscription.",
+    "Free tools for rent receipts, leases (OHADA), inventories, deposits, yield and condominium charges in Côte d'Ivoire. No sign-up, nothing stored.",
   );
   return {
     title,
@@ -52,8 +52,8 @@ export default async function OutilsPage() {
               <span className="size-1.5 rounded-full bg-mint-400" /> {t("Outils gratuits", "Free tools")}
             </span>
             <h1 className="mt-6 font-display text-[2rem] leading-[1.08] sm:text-4xl sm:leading-[1.03] font-bold tracking-tight text-balance md:text-7xl">
-              {t("La boîte à outils ", "The property manager's ")}
-              <span className="text-gradient">{t("du gestionnaire immobilier.", "toolbox.")}</span>
+              {t("Outils gratuits : ", "Free ")}
+              <span className="text-gradient">{t("quittance, bail, rendement et charges.", "rent receipt, lease and yield tools.")}</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base text-white/65 sm:text-lg">
               {t(
@@ -120,6 +120,17 @@ export default async function OutilsPage() {
                     logiciel CRM immobilier
                   </SmartLink>{" "}
                   d&apos;ImmoTopia, pour les agences comme pour les promoteurs.
+                </p>
+                <p className="mt-3 text-ink-900/65">
+                  Pour aller plus loin que les modèles, découvrez notre{" "}
+                  <SmartLink href="/gestion-locative-cote-divoire" className="font-medium text-brand-600 hover:underline">
+                    logiciel de gestion locative en Côte d&apos;Ivoire
+                  </SmartLink>{" "}
+                  et notre{" "}
+                  <SmartLink href="/logiciel-immobilier-cote-divoire" className="font-medium text-brand-600 hover:underline">
+                    logiciel de gestion immobilière
+                  </SmartLink>
+                  .
                 </p>
               </div>
               <SmartLink

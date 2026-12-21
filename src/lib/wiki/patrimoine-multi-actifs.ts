@@ -3,7 +3,7 @@ import type { WikiDomain } from "./types";
 export const patrimoineMultiActifs: WikiDomain = {
   slug: "patrimoine-multi-actifs",
   title: "Patrimoine multi-actifs",
-  metaTitle: "Logiciel de gestion de patrimoine immobilier : SCI, suivi",
+  metaTitle: "Wiki du patrimoine multi-actifs : SCI, valeur nette, suivi",
   summary:
     "Logiciel de gestion de patrimoine immobilier : suivez vos biens en propre (SCI, fiscalité, trésorerie, assurances). Valeur nette et projections à venir.",
   intro:
