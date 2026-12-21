@@ -3,11 +3,11 @@ import type { WikiDomain } from "./types";
 export const biensEtPatrimoine: WikiDomain = {
   slug: "biens-et-patrimoine",
   title: "Biens et patrimoine",
-  metaTitle: "Logiciel de gestion de biens immobiliers en Côte d'Ivoire",
+  metaTitle: "Wiki des biens et du patrimoine en Côte d'Ivoire : fiches",
   summary:
     "Fiches biens, photos, documents, visites, mandats de gestion, annonces en ligne et suivi du patrimoine : tout votre parc immobilier au même endroit.",
   intro:
-    "Ce domaine couvre tout ce qui touche au bien lui-même : sa fiche détaillée, ses photos et ses documents, ses visites et sa mise en ligne. Il réunit aussi le suivi patrimonial : valeur estimée, rendement, charges, emprunts et travaux. Il s'adresse aux agences, gestionnaires locatifs, syndics et promoteurs qui veulent un parc à jour, partagé par toute l'équipe. Chaque bien reçoit une référence interne unique, que tout le monde utilise.",
+    "Ce domaine couvre tout ce qui touche au bien lui-même : sa fiche détaillée, ses photos et ses documents, ses visites et sa mise en ligne. Il réunit aussi le suivi patrimonial : valeur estimée, rendement, charges, emprunts et travaux. Il s'adresse aux agences, gestionnaires locatifs, syndics et promoteurs qui veulent un parc à jour, partagé par toute l'équipe. Chaque bien reçoit une référence interne unique, que tout le monde utilise. Pour un patrimoine détenu en propre : [logiciel de gestion de patrimoine immobilier](/logiciel-gestion-patrimoine-immobilier-cote-divoire) ; pour les copropriétés : [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) ; les [prix du logiciel immobilier](/tarifs) en FCFA sont détaillés par pack.",
   features: [
     {
       slug: "fiche-bien",

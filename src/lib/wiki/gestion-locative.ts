@@ -3,11 +3,11 @@ import type { WikiDomain } from "./types";
 export const gestionLocative: WikiDomain = {
   slug: "gestion-locative",
   title: "Gestion locative",
-  metaTitle: "Logiciel de gestion locative en Côte d'Ivoire : baux, loyers",
+  metaTitle: "Wiki de la gestion locative en Côte d'Ivoire : baux, loyers",
   summary:
     "Baux, échéances, encaissement des loyers en espèces ou Mobile Money, pénalités, caution et quittances : la gestion locative d'ImmoTopia expliquée en détail.",
   intro:
-    "Le domaine gestion locative couvre tout le cycle d'un bail : sa création, la vie du bail, les états des lieux, l'échéancier des loyers, l'encaissement, les pénalités de retard, le dépôt de garantie et les documents remis au locataire. Il s'adresse aux agences et aux administrateurs de biens, Les packs Patrimoine ouvrent la gestion locative directe de vos propres biens, sans mandat ni propriétaire tiers. Les relevés de gérance, les reversements, les honoraires et les accès en lecture seule pour les tiers de confiance concernent la gestion pour le compte de propriétaires. Les liens de paiement d'un loyer et les envois automatiques au propriétaire sont en cours de déploiement. La signature électronique des baux, des états des lieux et des mandats, et le prélèvement bancaire des loyers complètent le domaine.",
+    "Le domaine gestion locative couvre tout le cycle d'un bail : sa création, la vie du bail, les états des lieux, l'échéancier des loyers, l'encaissement, les pénalités de retard, le dépôt de garantie et les documents remis au locataire. Il s'adresse aux agences et aux administrateurs de biens, Les packs Patrimoine ouvrent la gestion locative directe de vos propres biens, sans mandat ni propriétaire tiers. Les relevés de gérance, les reversements, les honoraires et les accès en lecture seule pour les tiers de confiance concernent la gestion pour le compte de propriétaires. Les liens de paiement d'un loyer et les envois automatiques au propriétaire sont en cours de déploiement. La signature électronique des baux, des états des lieux et des mandats, et le prélèvement bancaire des loyers complètent le domaine. Pour une présentation générale : [logiciel de gestion locative en Côte d'Ivoire](/gestion-locative-cote-divoire).",
   features: [
     {
       slug: "gestion-des-baux",

@@ -174,13 +174,13 @@ export const landings: Landing[] = [
   },
   {
     slug: "logiciel-immobilier-cote-divoire",
-    metaTitle: "Logiciel immobilier en Côte d'Ivoire : gestion complète",
+    metaTitle: "Logiciel de gestion immobilière en Côte d'Ivoire | ImmoTopia",
     metaDescription:
-      "Logiciel immobilier en ligne pour les professionnels en Côte d'Ivoire : CRM, gestion locative, syndic, portails clients, maintenance, WhatsApp. Prix en FCFA.",
+      "Logiciel de gestion immobilière en ligne pour agences, syndics et promoteurs en Côte d'Ivoire : CRM, gestion locative, syndic, portails, WhatsApp. Prix en FCFA.",
     eyebrow: "ERP immobilier",
-    h1: "Logiciel immobilier en Côte d'Ivoire : un ERP de gestion complet",
+    h1: "Logiciel de gestion immobilière en Côte d'Ivoire : un ERP complet",
     intro:
-      "ImmoTopia est un logiciel immobilier en ligne (logiciel de gestion immobilière), conçu à Abidjan pour les agences, gestionnaires, syndics et promoteurs. Un seul fichier de clients, un seul parc de biens, et chaque métier activé selon votre activité. Découvrez les [tarifs en FCFA](/tarifs) ou [contactez l'équipe](/contact).",
+      "ImmoTopia est un logiciel de gestion immobilière en ligne, conçu à Abidjan pour les agences, gestionnaires, syndics et promoteurs. C'est aussi un logiciel immobilier tout-en-un : un seul fichier de clients, un seul parc de biens, et chaque métier activé selon votre activité. Découvrez les [tarifs en FCFA](/tarifs) ou [contactez l'équipe](/contact).",
     sections: [
       {
         title: "Logiciel de gestion immobilière : ce que couvre ImmoTopia",
@@ -192,7 +192,7 @@ export const landings: Landing[] = [
             ["Transaction et CRM", "Contacts, pipeline de ventes et de locations, visites, rapprochement entre la demande et les biens", "[Logiciel CRM immobilier](/crm-immobilier-cote-divoire)"],
             ["Annonces", "Fiches de biens, médias, mandats, score de qualité, publication vers votre site", "[Logiciel d'annonces immobilières](/logiciel-annonces-immobilieres-cote-divoire)"],
             ["Gestion locative", "Baux, échéancier, paiements, pénalités, cautions, quittances, relevés de gérance", "[Gestion locative](/gestion-locative-cote-divoire)"],
-            ["Syndic de copropriété", "Lots et tantièmes, appels de charges, assemblées générales, comptabilité de copropriété", "[Logiciel de syndic](/logiciel-syndic-copropriete-cote-divoire)"],
+            ["Syndic de copropriété", "Lots et tantièmes, appels de charges, assemblées générales, comptabilité de copropriété", "[Logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire)"],
             ["Promotion", "Chantiers, lots, budget, stock de matériaux, tâcherons", "[Logiciel promoteur immobilier](/logiciel-promoteur-immobilier-cote-divoire)"],
             ["Patrimoine", "Valeur des biens détenus en propre, emprunts, assurances, trésorerie", "[Gestion de patrimoine immobilier](/logiciel-gestion-patrimoine-immobilier-cote-divoire)"],
             ["Maintenance", "Tickets avec photos et priorités, prestataires, notifications", "[Maintenance immobilière](/maintenance-immobiliere-ticketing-cote-divoire)"],
@@ -236,7 +236,7 @@ export const landings: Landing[] = [
         title: "Combien coûte un logiciel de gestion immobilière en Côte d'Ivoire ?",
         paragraphs: [
           `ImmoTopia est vendu en abonnement mensuel, en FCFA hors taxes, sans commission ImmoTopia sur vos loyers. Trois packs correspondent aux trois grands métiers : le pack Agence, à partir de ${fcfa(agence.monthly)} HT par mois, le pack Syndic, à partir de ${fcfa(pack("syndic").monthly)} HT par mois, et le pack Promoteur, à partir de ${fcfa(promoteur.monthly)} HT par mois.`,
-          `Chaque pack inclut un volume de départ : ${agence.included} pour l'Agence, ${pack("syndic").included} pour le Syndic, ${promoteur.included} pour le Promoteur. Le premier mois est offert, sans engagement. Une mise en route accompagnée, facultative, permet de reprendre vos fichiers existants. Le détail, les extensions et un simulateur sont sur la page [Tarifs](/tarifs).`,
+          `Chaque pack inclut un volume de départ : ${agence.included} pour l'Agence, ${pack("syndic").included} pour le Syndic, ${promoteur.included} pour le Promoteur. Le premier mois est offert, sans engagement. Une mise en route accompagnée, facultative, permet de reprendre vos fichiers existants. Le détail, les extensions et un simulateur figurent dans les [prix du logiciel immobilier](/tarifs).`,
         ],
       },
       {
@@ -421,13 +421,13 @@ export const landings: Landing[] = [
         intro:
           "Plutôt que de promettre, voici ce que l'on peut vérifier dans le produit, critère par critère.",
         items: [
-          { title: "Vos métiers dans un seul outil", text: "Gestion locative, syndic de copropriété, CRM et annonces partagent les mêmes contacts et les mêmes biens. Voir la [gestion locative](/gestion-locative-cote-divoire), le [logiciel de syndic](/logiciel-syndic-copropriete-cote-divoire) et le [CRM immobilier](/crm-immobilier-cote-divoire)." },
+          { title: "Vos métiers dans un seul outil", text: "Gestion locative, syndic de copropriété, CRM et annonces partagent les mêmes contacts et les mêmes biens. Voir la [gestion locative](/gestion-locative-cote-divoire), le [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) et le [CRM immobilier](/crm-immobilier-cote-divoire)." },
           { title: "Mobile Money et paiements", text: "Pour les loyers, l'opérateur est enregistré avec le paiement et le locataire déclare son règlement depuis son portail ; l'agence le valide en un clic. Pour les charges de copropriété, le paiement en ligne par Mobile Money existe, sans commission d'ImmoTopia. Détail dans [paiement des loyers et charges](/paiement-loyer-charges-mobile-money-cote-divoire)." },
           { title: "Relances par e-mail et WhatsApp", text: "Les relances partent par e-mail, WhatsApp ou les deux, selon les préférences et le consentement de chacun." },
           { title: "Assemblées générales en direct", text: "Émargement en ligne, quorum calculé en temps réel et vote de chaque copropriétaire par lien personnel, sans compte." },
           { title: "Portails propriétaire et locataire", text: "Le propriétaire et le locataire consultent leurs documents depuis un portail en libre-service, sans abonnement à souscrire de leur côté. Les portails sont inclus dans les packs Agence et Opérateur intégré." },
           { title: "Un usage simple au quotidien", text: "ImmoTopia s'utilise dans le navigateur, sur ordinateur, tablette ou téléphone, et s'installe sur l'écran d'accueil sans passer par un magasin d'applications." },
-          { title: "Des prix publics", text: "Les packs et leurs prix en FCFA hors taxes sont affichés sur la page [tarifs](/tarifs), avec un premier mois offert et sans engagement." },
+          { title: "Des prix publics", text: "Les packs et leurs prix en FCFA hors taxes sont affichés sur la page des [prix du logiciel immobilier](/tarifs), avec un premier mois offert et sans engagement." },
         ],
       },
       {
@@ -449,9 +449,9 @@ export const landings: Landing[] = [
         title: "Aller plus loin selon votre métier",
         items: [
           { title: "Agence et gestion locative", text: "Baux, loyers, propriétaires et locataires : voir le [logiciel de gestion locative en Côte d'Ivoire](/gestion-locative-cote-divoire)." },
-          { title: "Syndic de copropriété", text: "Appels de charges, assemblées générales et comptabilité : voir le [logiciel de syndic en Côte d'Ivoire](/logiciel-syndic-copropriete-cote-divoire)." },
+          { title: "Syndic de copropriété", text: "Appels de charges, assemblées générales et comptabilité : voir le [logiciel syndic de copropriété en Côte d'Ivoire](/logiciel-syndic-copropriete-cote-divoire)." },
           { title: "Loyers et charges", text: "Enregistrement des loyers et paiement en ligne des charges de copropriété : voir le [paiement par Mobile Money](/paiement-loyer-charges-mobile-money-cote-divoire)." },
-          { title: "Vue d'ensemble", text: "Tous les métiers dans un seul outil : voir le [logiciel immobilier en Côte d'Ivoire](/logiciel-immobilier-cote-divoire)." },
+          { title: "Vue d'ensemble", text: "Tous les métiers dans un seul outil : voir le [logiciel de gestion immobilière en Côte d'Ivoire](/logiciel-immobilier-cote-divoire)." },
           { title: "Prix et démonstration", text: "Consultez les [tarifs en FCFA](/tarifs) ou [demandez une démonstration](/contact) sur vos propres cas." },
         ],
       },
@@ -729,7 +729,7 @@ export const landings: Landing[] = [
     eyebrow: "Mobile Money",
     h1: "Paiement des loyers et charges par Mobile Money en Côte d'Ivoire",
     intro:
-      "En Côte d'Ivoire, une grande partie des loyers passe par le Mobile Money. ImmoTopia en fait un moyen de paiement à part entière : chaque règlement est rattaché au bon bail et à la bonne échéance, avec son opérateur.",
+      "En Côte d'Ivoire, une grande partie des loyers passe par le Mobile Money. ImmoTopia en fait un moyen de paiement à part entière : chaque règlement est rattaché au bon bail et à la bonne échéance, avec son opérateur. Les charges de copropriété, elles, se règlent en ligne dans notre [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire).",
     sections: [
       {
         title: "Comment payer son loyer par Orange Money, MTN MoMo, Moov Money ou Wave",
@@ -808,7 +808,7 @@ export const landings: Landing[] = [
     eyebrow: "Maintenance",
     h1: "Maintenance immobilière en Côte d'Ivoire : tickets et suivi",
     intro:
-      "Une fuite, une panne, une porte qui ferme mal : avec ImmoTopia, chaque demande devient un ticket suivi de bout en bout, visible par l'agence, le locataire et le propriétaire.",
+      "Une fuite, une panne, une porte qui ferme mal : avec ImmoTopia, chaque demande devient un ticket suivi de bout en bout, visible par l'agence, le locataire et le propriétaire. Les cabinets de syndic qui utilisent notre [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) y suivent aussi les incidents des parties communes.",
     sections: [
       {
         title: "Du signalement à la clôture",
@@ -869,7 +869,7 @@ export const landings: Landing[] = [
           "Échéances par statut et encaissements par moyen de paiement.",
           "Parc par statut et par type de bien.",
           "Entonnoir commercial et contacts par catégorie.",
-          "Tickets par priorité et taux de recouvrement des appels de charges.",
+          "Tickets par priorité et taux de recouvrement des appels de charges (voir le [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire)).",
           "Tableaux de bord dédiés : CRM, patrimoine, portails propriétaire et locataire.",
         ],
       },
@@ -1013,6 +1013,7 @@ export const landings: Landing[] = [
           { title: "SCI et holdings familiales", text: "La société qui détient les biens se décrit une seule fois dans ImmoTopia. Voir plus bas la section dédiée." },
           { title: "Diaspora ivoirienne", text: "L'application est en ligne : elle s'ouvre depuis un navigateur, sur ordinateur, tablette ou téléphone, et les rappels partent par e-mail ou WhatsApp." },
           { title: "Entreprises et institutionnels", text: "Le pack Patrimoine Pro suit un parc plus étendu de biens détenus en propre, loués ou non." },
+          { title: "Constructeurs et vendeurs de programmes", text: "Si vous construisez et vendez des programmes, voyez notre [logiciel promoteur immobilier](/logiciel-promoteur-immobilier-cote-divoire)." },
         ],
         note: "Un propriétaire dont les biens sont gérés par une agence qui utilise ImmoTopia dispose, de son côté, d'un [portail propriétaire](/wiki/portails-clients/portail-proprietaire) pour consulter ses biens, ses baux, ses loyers et ses documents. Les comptes propriétaires ne sont pas facturés.",
       },
@@ -1192,7 +1193,7 @@ export const landings: Landing[] = [
       {
         title: "Après la livraison : location et copropriété",
         paragraphs: [
-          "Les baux, les loyers, les états des lieux et la copropriété ne font pas partie du pack Promoteur seul. Ils se gèrent avec le pack Opérateur intégré, qui réunit les modules Agence, Syndic et Promoteur dans un seul compte, un même lot n'étant compté qu'une fois, du chantier à la gestion. Pour la seule location, voir la [gestion locative](/gestion-locative-cote-divoire) (pack Agence) ; pour la copropriété, le [logiciel de syndic](/logiciel-syndic-copropriete-cote-divoire) (pack Syndic).",
+          "Les baux, les loyers, les états des lieux et la copropriété ne font pas partie du pack Promoteur seul. Ils se gèrent avec le pack Opérateur intégré, qui réunit les modules Agence, Syndic et Promoteur dans un seul compte, un même lot n'étant compté qu'une fois, du chantier à la gestion. Pour la seule location, voir la [gestion locative](/gestion-locative-cote-divoire) (pack Agence) ; pour la copropriété, le [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) (pack Syndic). Pour des immeubles de rapport conservés après livraison, voir le [logiciel de gestion de patrimoine immobilier](/logiciel-gestion-patrimoine-immobilier-cote-divoire).",
         ],
       },
       {
