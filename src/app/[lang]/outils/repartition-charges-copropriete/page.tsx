@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChargesCalculator } from "@/components/tools/calculators";
+import { SmartLink } from "@/components/smart-link";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { hasLocale } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
@@ -46,6 +47,16 @@ export default async function Page() {
       )}
     >
       <ChargesCalculator />
+      {/* Page thématique en français seulement : pas de lien en anglais */}
+      {locale === "fr" && (
+        <p className="mt-8 text-ink-900/65">
+          Vous gérez plusieurs copropriétés ? Voyez notre{" "}
+          <SmartLink href="/logiciel-syndic-copropriete-cote-divoire" className="font-medium text-brand-600 hover:underline">
+            logiciel syndic de copropriété
+          </SmartLink>
+          .
+        </p>
+      )}
     </ToolShell>
   );
 }

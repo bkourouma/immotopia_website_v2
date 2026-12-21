@@ -442,6 +442,13 @@ export const navLinks: Record<Locale, NavLink[]> = {
         { label: "Rôles", href: "#roles", text: "Une interface pour chaque métier de l'agence" },
         { label: "Écosystème", href: "#ecosysteme", text: "Contacts, biens, baux et finances reliés" },
         { label: "Wiki des fonctionnalités", href: "/wiki", text: "Chaque action détaillée, pack par pack" },
+        // Pages thématiques (français seulement, absentes du menu anglais) : ancres exactes, une par page
+        { label: "Logiciel de gestion immobilière", href: "/logiciel-immobilier-cote-divoire", text: "Un ERP pour agences, syndics et promoteurs" },
+        { label: "Logiciel de gestion locative", href: "/gestion-locative-cote-divoire", text: "Baux, loyers, quittances et relances" },
+        { label: "Logiciel syndic de copropriété", href: "/logiciel-syndic-copropriete-cote-divoire", text: "Lots, tantièmes et appels de charges" },
+        { label: "Logiciel promoteur immobilier", href: "/logiciel-promoteur-immobilier-cote-divoire", text: "Programmes, lots et suivi de chantier" },
+        { label: "Logiciel de gestion de patrimoine immobilier", href: "/logiciel-gestion-patrimoine-immobilier-cote-divoire", text: "Vos immeubles, vos baux, votre rendement" },
+        { label: "Choisir un logiciel immobilier", href: "/meilleur-logiciel-immobilier-cote-divoire", text: "Les critères pour comparer les solutions" },
       ],
     },
     {
