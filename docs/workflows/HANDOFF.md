@@ -41,6 +41,25 @@ PiÃ¨ges et dÃ©cisions :
 
 ---
 
+## Branche `orch/2026-12-21-seo-cannibalisation` — 2026-12-21
+
+**État :** prêt à relire (PR vers `main`) ; aucune fusion ni déploiement.
+
+Fait :
+
+- Audit `docs/seo/rapports/2026-12-21-audit-cannibalisation.md` ; lot 1 (hub, wiki, landings), lot 2 (menu/pied de page, /outils, /tarifs, liens), lot 3 (301 précises /pour-qui et /fonctionnalites).
+- tsc, lint, `npm test` (182), `check-landings` et `next build` OK.
+
+Reste à faire :
+
+- Après mise en ligne : relire positions et page classée sur 3 à 4 semaines (critère : page cible stable desktop et mobile).
+- Reste hors PR : R11 matrice de mots-clés, R12 vérifications Search Console.
+
+Pièges et décisions :
+
+- `next.config.ts` est un chemin protégé : relecture humaine avant fusion. Slugs /pour-qui « plausibles » non redirigés (seuls les slugs attestés).
+- Description /tarifs : « sans engagement » retiré pour tenir 160 car. ; à valider.
+
 ## Branche `codex/reception-formulaires-n8n` â€” 2026-11-20
 
 **Ã‰tat :** prÃªt Ã  livrer aprÃ¨s revue indÃ©pendante ; configuration et recette E2E production restent au coordinateur.
