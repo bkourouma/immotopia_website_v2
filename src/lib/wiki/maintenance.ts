@@ -3,11 +3,11 @@ import type { WikiDomain } from "./types";
 export const maintenance: WikiDomain = {
   slug: "maintenance",
   title: "Maintenance",
-  metaTitle: "Gestion de la maintenance immobilière en Côte d'Ivoire",
+  metaTitle: "Wiki de la maintenance immobilière en Côte d'Ivoire",
   summary:
     "Tickets d'intervention, suivi par statut, prestataires, pièces jointes et notifications e-mail et WhatsApp : pilotez la maintenance de vos biens loués.",
   intro:
-    "Le module Maintenance centralise les pannes et demandes d'intervention sur vos biens loués. Chaque demande devient un ticket suivi de sa déclaration à sa résolution, avec photos, commentaires et historique. Vous désignez le bon prestataire ou un collaborateur, et le locataire comme le propriétaire sont tenus informés. Il sert aux agences, gestionnaires locatifs, syndics et promoteurs.",
+    "Le module Maintenance centralise les pannes et demandes d'intervention sur vos biens loués. Chaque demande devient un ticket suivi de sa déclaration à sa résolution, avec photos, commentaires et historique. Vous désignez le bon prestataire ou un collaborateur, et le locataire comme le propriétaire sont tenus informés. Il sert aux agences, gestionnaires locatifs, syndics et promoteurs. Les cabinets de syndic qui utilisent notre [logiciel syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) y suivent aussi les incidents. Voir aussi la page [maintenance immobilière et tickets d'incident](/maintenance-immobiliere-ticketing-cote-divoire).",
   features: [
     {
       slug: "demandes-d-intervention",
