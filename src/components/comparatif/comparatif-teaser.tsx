@@ -26,6 +26,16 @@ export function ComparatifTeaser() {
                 `${rows.length} features, compared with ChezvousBO, Logestimmo and WIMMO, based on what each vendor publicly advertises.`,
               )}
             </p>
+            {/* Page thématique en français seulement */}
+            {locale === "fr" && (
+              <p className="mt-3 text-base text-ink-900/60 md:text-lg">
+                Pas sûr de votre choix ? Voyez comment{" "}
+                <SmartLink href="/meilleur-logiciel-immobilier-cote-divoire" className="font-medium text-brand-600 hover:underline">
+                  choisir le meilleur logiciel immobilier en Côte d&apos;Ivoire
+                </SmartLink>
+                .
+              </p>
+            )}
           </Reveal>
           <SmartLink
             href={comparatifHref()}

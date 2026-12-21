@@ -122,6 +122,17 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
             "Logiciel immobilier pour agences et syndics en Côte d'Ivoire. Gérez les baux, les encaissements, les relances et les échanges avec les propriétaires depuis une plateforme adaptée à votre activité.",
             "Real estate software for agencies and condominium managers in Côte d'Ivoire. Manage leases, collections, reminders and landlord communication from a platform built for your business.",
           )}
+          {/* Lien vers la page thématique : français seulement (la page n'existe pas en anglais) */}
+          {locale === "fr" && (
+            <>
+              {" "}
+              Voir notre{" "}
+              <SmartLink href="/logiciel-immobilier-cote-divoire" className="underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white">
+                logiciel de gestion immobilière
+              </SmartLink>
+              .
+            </>
+          )}
         </p>
         <div className="hero-fade mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "500ms" }}>
           <MagneticButton
