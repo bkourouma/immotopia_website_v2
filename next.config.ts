@@ -27,12 +27,29 @@ const legacyRedirects: [string, string][] = [
   // Pages produit et pages métier → accueil (les pages thématiques gardent leur URL : src/lib/landings.ts)
   ["/fonctionnalites/crm-immobilier", "/crm-promoteur-immobilier-cote-divoire"],
   ["/fonctionnalites/gestion-locative", "/gestion-locative-cote-divoire"],
+  // Règles précises du rapport docs/seo/rapports/2026-12-21-audit-cannibalisation.md (R1), lignes « attestée »
+  // seulement (archive de l'ancien site ou classement Google) : un 301 vers la page la plus proche transfère
+  // le signal vers la cible au lieu de l'accueil. Les slugs « plausibles » sans archive ne sont pas ajoutés.
+  // Classée par Google (position 17) sur « logiciel de gestion locative côte d'ivoire » : page cible de cette requête.
+  ["/pour-qui/gestionnaires-locatifs", "/gestion-locative-cote-divoire"],
+  // Ancien « Logiciel pour agences immobilières » : intention générale, couverte par le hub.
+  ["/pour-qui/agences-immobilieres", "/logiciel-immobilier-cote-divoire"],
+  // Ancien index des rôles (section « Pour qui ? ») : le hub reprend cette section.
+  ["/pour-qui", "/logiciel-immobilier-cote-divoire"],
+  // Ancienne fonctionnalité syndic : page cible du syndic de copropriété.
+  ["/fonctionnalites/syndic-copropriete", "/logiciel-syndic-copropriete-cote-divoire"],
+  // Ancienne fonctionnalité promotion : page cible du promoteur immobilier.
+  ["/fonctionnalites/promotion-immobiliere", "/logiciel-promoteur-immobilier-cote-divoire"],
+  // Ancienne fonctionnalité paiements : page thématique Mobile Money (loyers et charges).
+  ["/fonctionnalites/paiements-mobile-money", "/paiement-loyer-charges-mobile-money-cote-divoire"],
+  // Ancienne fonctionnalité biens : pas de page dédiée, le hub est la plus proche.
+  ["/fonctionnalites/gestion-biens", "/logiciel-immobilier-cote-divoire"],
+  // Filets génériques (après les règles précises : la première règle qui correspond s'applique).
   ["/fonctionnalites/:slug", "/"],
   ["/fonctionnalites", "/"],
   ["/la-solution/:slug", "/"],
   ["/la-solution", "/"],
   ["/pour-qui/:slug", "/"],
-  ["/pour-qui", "/"],
   ["/pourquoi-immotopia", "/"],
   ["/index.html", "/"],
   // Accès clients : vers l'application
