@@ -316,7 +316,7 @@ function Card({ card, active, near }: { card: HeroCard; active: boolean; near: b
           {card.links && (
             <p className="mt-3 text-sm text-white/75">
               {card.links.map((l, i) => (
-                <Fragment key={l.href}>
+                <Fragment key={`${l.href}-${i}`}>
                   {i > 0 && <span aria-hidden> · </span>}
                   <SmartLink
                     href={l.href}
