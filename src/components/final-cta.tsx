@@ -4,6 +4,8 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { ManageCookiesButton } from "./consent/manage-cookies-button";
 import { footerColumns } from "@/lib/content";
+import { directoryBadges } from "@/lib/directories";
+import { DirectoryBadges } from "./directory-badges";
 import { contact, legal, postalAddressLine, whatsappLink } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 import { useI18n } from "./locale-provider";
@@ -98,7 +100,11 @@ export function FinalCta() {
             </span>
           </FooterCol>
         </div>
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center border-t border-ink-900/[0.07] pt-6 text-xs text-ink-900/60">
+        <DirectoryBadges
+          title={t("Reconnu sur", "Recognised on")}
+          badges={directoryBadges.map((b) => ({ ...b, alt: b.alt[locale] }))}
+        />
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center border-t border-ink-900/[0.07] pt-6 text-xs text-ink-900/60">
           <p>
             © {new Date().getFullYear()} ImmoTopia · {t("Une solution", "A solution by")} {legal.publisher}
           </p>
