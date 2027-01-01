@@ -666,8 +666,175 @@ const hausseLoyersAbidjan: BlogPost = {
   },
 };
 
+/* ------------------------------------------------------------------ Article 5 : modèle de contrat de bail */
+
+const modeleContratBail: BlogPost = {
+  slug: "guide-modele-contrat-de-bail-cote-d-ivoire",
+  published: "2026-12-16",
+  updated: "2026-12-16",
+  related: ["guide-contrat-de-bail-habitation-loi-ivoirienne", "loyers-impayes-methode-relance"],
+  fr: {
+    metaTitle: "Modèle de contrat de bail en Côte d'Ivoire : le guide",
+    metaDescription:
+      "Conseils d'experts et méthodes éprouvées sur : modèle contrat de bail Côte d'Ivoire. Solutions concrètes et accompagnement par ImmoTopia.",
+    h1: "Guide pratique : comment optimiser votre modèle de contrat de bail en Côte d'Ivoire",
+    category: "Gestion locative",
+    summary: "Comment choisir, adapter et faire vivre un modèle de contrat de bail : erreurs fréquentes, méthode en 4 étapes et bénéfices durables.",
+    intro:
+      "Un modèle de contrat de bail bien construit fait gagner du temps à chaque nouvelle location et uniformise vos pratiques. Pour les propriétaires bailleurs, les agences immobilières, les gestionnaires de patrimoine et les syndics d'Abidjan et de Côte d'Ivoire, c'est un levier concret : mêmes rubriques, mêmes vérifications, moins d'oublis. Ce guide porte sur le modèle lui-même : comment le choisir, l'adapter à chaque bien et le tenir à jour. Il ne remplace pas un conseil juridique : faites valider votre modèle par un avocat ou un notaire avant de l'utiliser.",
+    sections: [
+      {
+        id: "defis",
+        title: "1. Les défis majeurs rencontrés sur le terrain",
+        blocks: [
+          { type: "p", text: "Un modèle qui circule d'un dossier à l'autre se dégrade vite si personne n'en est responsable." },
+          {
+            type: "ul",
+            items: [
+              { title: "Plusieurs versions en circulation", text: "chaque collaborateur garde sa propre copie, avec ses retouches." },
+              { title: "Un modèle unique pour tous les biens", text: "un logement d'habitation, un local commercial et un bureau n'appellent pas les mêmes rubriques." },
+              { title: "Des champs laissés vides ou mal remplis", text: "loyer, charges, durée, dépôt de garantie ou identité des parties incomplets." },
+              { title: "Aucune validation juridique", text: "un modèle trouvé en ligne et utilisé tel quel n'a pas été vérifié pour votre situation." },
+              { title: "Un modèle jamais mis à jour", text: "les retours des litiges passés ne sont pas intégrés au document." },
+            ],
+          },
+          { type: "note", text: "Les règles applicables dépendent du type de bail et de la réglementation en vigueur : en cas de doute, rapprochez-vous d'un avocat, d'un notaire ou d'un professionnel du droit avant de signer." },
+        ],
+      },
+      {
+        id: "methode",
+        title: "2. La méthode en 4 étapes clés",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              { title: "Audit et état des lieux des besoins", text: "rassemblez les contrats que vous utilisez, repérez les versions différentes et notez les points qui ont déjà posé problème. Distinguez vos types de biens : habitation, commerce, bureau." },
+              { title: "Choix de la solution ou des outils adaptés", text: "partez d'un modèle par type de bail. ImmoTopia propose gratuitement un [modèle de bail d'habitation](/outils/bail-habitation) et un [modèle de bail commercial](/outils/bail-commercial) ; faites-les valider avant usage." },
+              { title: "Mise en place pratique et formation des équipes", text: "désignez une version de référence, expliquez à chacun comment remplir les rubriques et conservez le contrat signé avec l'état des lieux." },
+              { title: "Mesure du retour sur investissement et optimisation continue", text: "relevez les contrats incomplets, les retards et les litiges, puis corrigez le modèle à intervalle régulier." },
+            ],
+          },
+          { type: "p", text: "Un logiciel de gestion locative aide à garder le fil : chaque bail enregistré génère son échéancier et son historique. Voir la [gestion locative d'ImmoTopia](/gestion-locative-cote-divoire). Pour le détail des erreurs de rédaction côté habitation, lisez notre [guide du contrat de bail d'habitation](/blog/guide-contrat-de-bail-habitation-loi-ivoirienne)." },
+        ],
+      },
+      {
+        id: "avantages",
+        title: "3. Les avantages compétitifs à long terme",
+        blocks: [
+          { type: "p", text: "Un modèle maîtrisé transforme l'efficacité de l'organisation :" },
+          {
+            type: "ul",
+            items: [
+              { title: "Des contrats plus rapides à établir", text: "la trame est prête, il ne reste qu'à renseigner le bien et les parties." },
+              { title: "Des pratiques homogènes", text: "toute l'équipe travaille avec le même document." },
+              { title: "Moins d'oublis", text: "les rubriques essentielles sont toujours présentes." },
+              { title: "Une image plus professionnelle", text: "propriétaires et locataires reçoivent des documents clairs et cohérents." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "conclusion",
+        title: "Conclusion",
+        blocks: [
+          { type: "p", text: "Optimiser son modèle de contrat de bail, c'est le choisir par type de bien, le faire valider, puis le faire vivre. Pour voir comment ImmoTopia organise vos baux et leur suivi, contactez l'équipe ou demandez une démonstration." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Combien de temps faut-il pour optimiser sa démarche ?", a: "Avec une approche structurée et les outils d'ImmoTopia, les premiers résultats concrets sont généralement visibles dès les premières semaines." },
+      { q: "Quelle est la première étape recommandée ?", a: "Réaliser un diagnostic initial de vos processus actuels afin d'identifier les priorités à fort impact : rassemblez les modèles de contrat que vous utilisez et comparez-les." },
+    ],
+    productLinks: [
+      { label: "Modèle de bail d'habitation", href: "/outils/bail-habitation", text: "Générez un modèle de contrat, gratuitement et sans inscription." },
+      { label: "Modèle de bail commercial", href: "/outils/bail-commercial", text: "Un modèle pour les locaux commerciaux." },
+      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Baux, échéancier, quittances et historique au même endroit." },
+    ],
+    cta: { title: "Mettez vos baux sous contrôle", text: "Une démonstration de 30 minutes, sans engagement, pour voir le suivi des baux dans ImmoTopia." },
+  },
+  en: {
+    metaTitle: "Lease agreement template in Côte d'Ivoire: a guide",
+    metaDescription:
+      "Practical advice on your lease agreement template in Côte d'Ivoire: common pitfalls, a 4-step method and long-term benefits, with ImmoTopia.",
+    h1: "Practical guide: how to optimise your lease agreement template in Côte d'Ivoire",
+    category: "Property management",
+    summary: "How to choose, adapt and maintain a lease agreement template: common pitfalls, a 4-step method and lasting benefits.",
+    intro:
+      "A well-built lease template saves time on every new letting and standardises your practices. For landlords, estate agencies, asset managers and property managers in Abidjan and across Côte d'Ivoire, it is a concrete lever: same sections, same checks, fewer omissions. This guide is about the template itself: how to choose it, adapt it to each property and keep it up to date. It does not replace legal advice: have your template validated by a lawyer or notary before using it.",
+    sections: [
+      {
+        id: "challenges",
+        title: "1. The main challenges on the ground",
+        blocks: [
+          { type: "p", text: "A template passed from file to file degrades quickly if nobody owns it." },
+          {
+            type: "ul",
+            items: [
+              { title: "Several versions in circulation", text: "each team member keeps their own copy, with their own edits." },
+              { title: "One template for every property", text: "a home, a commercial unit and an office do not call for the same sections." },
+              { title: "Empty or poorly filled fields", text: "rent, charges, term, deposit or identity of the parties left incomplete." },
+              { title: "No legal validation", text: "a template found online and used as is has not been checked for your situation." },
+              { title: "A template never updated", text: "lessons from past disputes are not fed back into the document." },
+            ],
+          },
+          { type: "note", text: "The applicable rules depend on the type of lease and the regulations in force: if in doubt, consult a lawyer, notary or legal professional before signing." },
+        ],
+      },
+      {
+        id: "method",
+        title: "2. The 4-step method",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              { title: "Audit and needs assessment", text: "gather the contracts you use, spot the different versions and note the points that have already caused problems. Separate your property types: residential, commercial, office." },
+              { title: "Choose the right solution or tools", text: "start from one template per lease type. ImmoTopia offers a free [residential lease template](/outils/bail-habitation) and a [commercial lease template](/outils/bail-commercial); have them validated before use." },
+              { title: "Practical setup and team training", text: "name one reference version, show everyone how to fill in each section and keep the signed contract with the inventory." },
+              { title: "Measure the return and keep improving", text: "track incomplete contracts, delays and disputes, then correct the template at regular intervals." },
+            ],
+          },
+          { type: "p", text: "Property management software helps keep track: each recorded lease generates its schedule and history. See the [pricing](/tarifs) for the plans." },
+        ],
+      },
+      {
+        id: "benefits",
+        title: "3. The long-term competitive advantages",
+        blocks: [
+          { type: "p", text: "A mastered template transforms the organisation's efficiency:" },
+          {
+            type: "ul",
+            items: [
+              { title: "Faster contracts", text: "the framework is ready, only the property and the parties remain to be filled in." },
+              { title: "Consistent practices", text: "the whole team works with the same document." },
+              { title: "Fewer omissions", text: "the essential sections are always there." },
+              { title: "A more professional image", text: "owners and tenants receive clear, consistent documents." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "conclusion",
+        title: "Conclusion",
+        blocks: [
+          { type: "p", text: "Optimising your lease template means choosing one per property type, having it validated, then keeping it alive. To see how ImmoTopia organises your leases and their tracking, contact the team or request a demo." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How long does it take to optimise your approach?", a: "With a structured approach and ImmoTopia's tools, the first concrete results are generally visible within the first weeks." },
+      { q: "What is the recommended first step?", a: "Run an initial review of your current processes to identify high-impact priorities: gather the contract templates you use and compare them." },
+    ],
+    productLinks: [
+      { label: "Residential lease template", href: "/outils/bail-habitation", text: "Generate a lease template, free and with no sign-up." },
+      { label: "Commercial lease template", href: "/outils/bail-commercial", text: "A template for commercial premises." },
+      { label: "Pricing", href: "/tarifs", text: "See the ImmoTopia plans." },
+    ],
+    cta: { title: "Get your leases under control", text: "A 30-minute demo, no commitment, to see lease tracking in ImmoTopia." },
+  },
+};
+
 /** Le plus récent en premier */
-export const posts: BlogPost[] = [hausseLoyersAbidjan, contratBailHabitation, loyersImpayes, rendementLocatif];
+export const posts: BlogPost[] = [modeleContratBail, hausseLoyersAbidjan, contratBailHabitation, loyersImpayes, rendementLocatif];
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
 export const blogHref = (slug?: string) => (slug ? `/blog/${slug}` : "/blog");
