@@ -55,13 +55,13 @@ const extInventaire = ext("Inventaire WhatsApp"); // bloc de 500 photos
 export const landings: Landing[] = [
   {
     slug: "gestion-locative-cote-divoire",
-    metaTitle: "Logiciel de gestion locative en Côte d'Ivoire | ImmoTopia",
+    metaTitle: "Logiciel de gestion locative à Abidjan et en Côte d'Ivoire | ImmoTopia",
     metaDescription:
-      "Logiciel de gestion locative en Côte d'Ivoire pour agences et administrateurs de biens : baux, échéances, Mobile Money, cautions, quittances. Prix en FCFA.",
+      "Logiciel de gestion locative à Abidjan et en Côte d'Ivoire pour agences et administrateurs de biens : baux, échéances, Mobile Money, cautions, quittances. Prix en FCFA.",
     eyebrow: "Gestion locative",
     h1: "Logiciel de gestion locative en Côte d'Ivoire",
     intro:
-      "Baux, loyers, relances, cautions et relevés de gérance : ImmoTopia réunit tout le cycle de la gestion locative dans une seule application, pensée pour les agences et administrateurs de biens d'Abidjan et de toute la Côte d'Ivoire. La gestion locative fait partie de notre [logiciel de gestion immobilière en Côte d'Ivoire](/logiciel-immobilier-cote-divoire), qui couvre aussi le CRM, le syndic et la promotion.",
+      "Baux, loyers, relances, cautions et relevés de gérance : ImmoTopia réunit tout le cycle de la gestion locative dans une seule application, pensée pour les agences, les administrateurs de biens et les gestionnaires locatifs d'Abidjan et de toute la Côte d'Ivoire. La gestion locative fait partie de notre [logiciel de gestion immobilière en Côte d'Ivoire](/logiciel-immobilier-cote-divoire), qui couvre aussi le CRM, le syndic et la promotion.",
     sections: [
       {
         title: "Les réalités du terrain",
