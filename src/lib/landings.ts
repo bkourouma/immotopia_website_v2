@@ -57,7 +57,7 @@ export const landings: Landing[] = [
     slug: "gestion-locative-cote-divoire",
     metaTitle: "Logiciel de gestion locative en Côte d'Ivoire | ImmoTopia",
     metaDescription:
-      "Logiciel de gestion locative en Côte d'Ivoire pour agences et administrateurs de biens : baux, échéances, Mobile Money, cautions, quittances. Prix en FCFA.",
+      "Logiciel de gestion locative en Côte d'Ivoire pour agences et administrateurs de biens : baux, échéances, Mobile Money, cautions, quittances, portails.",
     eyebrow: "Gestion locative",
     h1: "Logiciel de gestion locative en Côte d'Ivoire",
     intro:
@@ -116,14 +116,14 @@ export const landings: Landing[] = [
         title: "Logiciel de gestion locative en ligne (SaaS)",
         paragraphs: [
           "ImmoTopia est un logiciel en ligne vendu en abonnement (SaaS) : il s'utilise depuis un navigateur, sur ordinateur, tablette ou téléphone, sans rien installer et sans magasin d'applications. Il peut aussi s'ajouter à l'écran d'accueil du téléphone.",
-          "Les prix sont en FCFA, sans commission ImmoTopia sur vos loyers. Voir les [tarifs](/tarifs).",
+          "Sans commission ImmoTopia sur vos loyers. Les abonnements sont détaillés sur la page des [prix du logiciel de gestion immobilière](/tarifs).",
         ],
       },
     ],
     faq: [
       {
         q: "Que fait un logiciel de gestion locative en Côte d'Ivoire ?",
-        a: "Il suit chaque bail et son échéancier, enregistre les paiements (espèces, virement, chèque, carte ou Mobile Money), calcule les pénalités de retard, trace les cautions, génère les quittances et relève les comptes des propriétaires. ImmoTopia réunit ces fonctions dans une seule application en ligne, avec des prix en FCFA. Voir les [tarifs](/tarifs).",
+        a: "Il suit chaque bail et son échéancier, enregistre les paiements (espèces, virement, chèque, carte ou Mobile Money), calcule les pénalités de retard, trace les cautions, génère les quittances et relève les comptes des propriétaires. ImmoTopia réunit ces fonctions dans une seule application en ligne, avec un abonnement détaillé sur la page des [prix du logiciel de gestion immobilière](/tarifs).",
       },
       {
         q: "La gestion locative est-elle un module séparé ?",
